@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoardPass — The Modern Board Game Convention Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B3E;--blue-dark:#1E40AF;--blue:#2563EB;--blue-mid:#3B82F6;
+  --blue-light:#DBEAFE;--blue-pale:#EFF6FF;
+  --coral:#F05A4F;--coral-dark:#C94035;--coral-light:#FEE2E0;
+  --gold:#F59E0B;--gold-dark:#B45309;--gold-light:#FEF3C7;
+  --white:#fff;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;
+  --gray-300:#CBD5E1;--gray-400:#94A3B8;--gray-500:#64748B;
+  --gray-600:#475569;--gray-700:#334155;--gray-800:#1E293B;--gray-900:#0F172A;
+  --r:12px;--rl:20px;--rxl:28px;
+  --sh:0 4px 16px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04);
+  --shl:0 10px 40px rgba(0,0,0,.10),0 4px 12px rgba(0,0,0,.06);
+  --shxl:0 20px 60px rgba(0,0,0,.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.2}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:8px;font-size:.9375rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all .2s ease;white-space:nowrap;font-family:'Inter',sans-serif}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,.35)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:var(--coral-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(240,90,79,.35)}
+.btn-ghost{background:transparent;color:var(--gray-600);border:1.5px solid var(--gray-200)}
+.btn-ghost:hover{border-color:var(--gray-400);color:var(--gray-800);background:var(--gray-100)}
+.btn-outline-white{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.btn-outline-white:hover{background:rgba(255,255,255,.2)}
+.btn-white{background:#fff;color:var(--coral);font-weight:700}
+.btn-white:hover{background:rgba(255,255,255,.9)}
+.btn-lg{padding:15px 30px;font-size:1.0625rem;border-radius:10px}
+.btn-sm{padding:8px 16px;font-size:.8125rem}
+
+/* TAGS */
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tag-blue{background:var(--blue-light);color:var(--blue-dark)}
+.tag-coral{background:var(--coral-light);color:var(--coral-dark)}
+.tag-gold{background:var(--gold-light);color:var(--gold-dark)}
+.tag-green{background:#DCFCE7;color:#15803D}
+
+/* NAV */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-200)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue-mid));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif}
+.logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.25rem;color:var(--gray-900)}
+.logo-text span{color:var(--coral)}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--gray-600);font-size:.9375rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all .15s}
+.nav-links a:hover{color:var(--gray-900);background:var(--gray-100)}
+.nav-links a.active{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+
+/* HERO */
+.hero{background:linear-gradient(155deg,#0D1B3E 0%,#162d6a 50%,#1e40af 100%);padding:80px 0 96px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 40%,rgba(245,158,11,.09),transparent 55%),radial-gradient(ellipse at 15% 85%,rgba(240,90,79,.08),transparent 45%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:100px;margin-bottom:22px;color:rgba(255,255,255,.85);font-size:.8125rem;font-weight:500}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(2.1rem,3.8vw,3.4rem);font-weight:800;color:#fff;margin-bottom:20px;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(135deg,var(--gold),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.125rem;color:rgba(255,255,255,.72);line-height:1.72;margin-bottom:34px;max-width:460px}
+.hero-btns{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:32px;margin-top:44px;padding-top:36px;border-top:1px solid rgba(255,255,255,.12)}
+.stat-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.875rem;font-weight:800;color:#fff}
+.stat-lbl{font-size:.875rem;color:rgba(255,255,255,.5);margin-top:2px}
+
+.search-card{background:#fff;border-radius:var(--rl);padding:8px 8px 8px 20px;display:flex;align-items:center;gap:12px;box-shadow:var(--shxl);margin-bottom:14px}
+.search-card input{flex:1;border:none;outline:none;font-size:1rem;color:var(--gray-800);font-family:'Inter',sans-serif}
+.search-card input::placeholder{color:var(--gray-400)}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);padding:5px 14px;border-radius:100px;font-size:.8125rem;color:rgba(255,255,255,.8);cursor:pointer;transition:all .15s}
+.chip:hover,.chip.on{background:rgba(255,255,255,.2);color:#fff}
+
+/* TRUSTED */
+.trusted{background:var(--gray-100);border-bottom:1px solid var(--gray-200);padding:14px 0}
+.trusted-row{display:flex;align-items:center;gap:36px;overflow:hidden}
+.trusted-lbl{font-size:.8rem;font-weight:700;color:var(--gray-400);white-space:nowrap;letter-spacing:.06em;text-transform:uppercase}
+.trusted-names{display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.trusted-name{font-size:.875rem;font-weight:700;color:var(--gray-400);white-space:nowrap;letter-spacing:.04em}
+
+/* SECTION */
+.section{padding:80px 0}
+.section-sm{padding:56px 0}
+.sec-lbl{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.sec-title{font-size:clamp(1.75rem,2.8vw,2.5rem);font-weight:800;color:var(--gray-900);letter-spacing:-.02em;margin-bottom:14px}
+.sec-sub{font-size:1.0625rem;color:var(--gray-500);max-width:540px;line-height:1.7}
+.sec-hdr{margin-bottom:44px}
+.sec-hdr-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:38px;gap:20px}
+
+/* CONVENTION CARDS */
+.con-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.con-card{background:#fff;border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--gray-200);transition:all .25s ease;text-decoration:none;color:inherit;display:block}
+.con-card:hover{transform:translateY(-4px);box-shadow:var(--shl);border-color:var(--blue-light)}
+.con-img{height:174px;position:relative;display:flex;align-items:flex-end}
+.con-img-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(10,20,50,.82),transparent);padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end}
+.date-badge{background:var(--gold);color:var(--gray-900);padding:3px 10px;border-radius:6px;font-size:.72rem;font-weight:700}
+.feat-badge{background:var(--coral);color:#fff}
+.con-body{padding:18px 20px}
+.con-loc{display:flex;align-items:center;gap:5px;font-size:.8125rem;color:var(--gray-500);margin-bottom:7px}
+.con-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;font-weight:700;color:var(--gray-900);margin-bottom:12px;line-height:1.3}
+.con-meta{display:flex;align-items:center;justify-content:space-between;font-size:.8125rem;color:var(--gray-500)}
+.avstack{display:flex}
+.av{width:24px;height:24px;border-radius:50%;border:2px solid #fff;margin-left:-6px;font-size:.6rem;display:flex;align-items:center;justify-content:center;background:var(--blue-light);color:var(--blue);font-weight:700}
+.av:first-child{margin-left:0}
+.con-price{font-weight:700;color:var(--gray-800)}
+.con-price span{color:var(--gray-400);font-weight:400}
+.con-foot{padding:13px 20px;border-top:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+.con-tags{display:flex;gap:6px;flex-wrap:wrap}
+.reg-ind{display:flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;color:var(--gray-500)}
+.rdot{width:8px;height:8px;border-radius:50%;background:#22C55E}
+.rdot.lim{background:var(--gold)}
+.rdot.soon{background:var(--blue)}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat-card{background:#fff;padding:30px;border-radius:var(--rl);border:1px solid var(--gray-200);transition:all .2s}
+.feat-card:hover{box-shadow:var(--sh);border-color:var(--blue-light)}
+.feat-icon{width:50px;height:50px;border-radius:14px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.fi-blue{background:var(--blue-light)}
+.fi-coral{background:var(--coral-light)}
+.fi-gold{background:var(--gold-light)}
+.feat-title{font-size:1.0625rem;font-weight:700;color:var(--gray-900);margin-bottom:9px}
+.feat-desc{font-size:.9375rem;color:var(--gray-500);line-height:1.65}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.steps::before{content:'';position:absolute;top:27px;left:calc(12.5% + 27px);width:calc(75% - 54px);height:2px;background:var(--blue-light);z-index:0}
+.step{text-align:center;position:relative;z-index:1}
+.step-num{width:54px;height:54px;border-radius:50%;margin:0 auto 18px;background:#fff;border:3px solid var(--blue-light);display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.25rem;font-weight:800;color:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.step-title{font-size:1rem;font-weight:700;color:var(--gray-800);margin-bottom:8px}
+.step-desc{font-size:.875rem;color:var(--gray-500);line-height:1.6}
+
+/* ORGANIZER PROMO */
+.org-promo{background:linear-gradient(135deg,#0D1B3E,#162d6a);border-radius:var(--rxl);padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative;overflow:hidden}
+.org-promo::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 100% 50%,rgba(245,158,11,.12),transparent 55%)}
+.org-content{position:relative;z-index:1}
+.org-content h2{font-size:1.875rem;font-weight:800;color:#fff;margin-bottom:14px}
+.org-content p{color:rgba(255,255,255,.7);font-size:1.0625rem;line-height:1.7;margin-bottom:28px}
+.promo-list{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:32px}
+.promo-list li{display:flex;align-items:center;gap:11px;color:rgba(255,255,255,.8);font-size:.9375rem}
+.pcheck{width:22px;height:22px;border-radius:50%;background:rgba(34,197,94,.18);color:#4ade80;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+
+/* MOCK DASHBOARD */
+.mock-dash{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;position:relative;z-index:1}
+.mock-title{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:14px;text-transform:uppercase;letter-spacing:.08em}
+.mock-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.mock-stat{background:rgba(255,255,255,.08);border-radius:10px;padding:14px}
+.mock-num{font-size:1.5rem;font-weight:800;color:#fff;font-family:'Plus Jakarta Sans',sans-serif}
+.mock-lbl{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:2px}
+.mock-bars{display:flex;flex-direction:column;gap:9px}
+.mock-bar-title{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.45);margin-bottom:4px;text-transform:uppercase;letter-spacing:.07em}
+.mbi{display:flex;flex-direction:column;gap:4px}
+.mbl{font-size:.72rem;color:rgba(255,255,255,.55);display:flex;justify-content:space-between}
+.mb{height:6px;border-radius:100px;background:rgba(255,255,255,.1);overflow:hidden}
+.mb-fill{height:100%;border-radius:100px}
+.bb{background:linear-gradient(90deg,var(--blue-mid),var(--blue))}
+.gc{background:linear-gradient(90deg,var(--gold),#fbbf24)}
+.rc{background:linear-gradient(90deg,var(--coral),#ff8c82)}
+
+/* TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.test-card{background:#fff;padding:28px;border-radius:var(--rl);border:1px solid var(--gray-200)}
+.stars{color:var(--gold);font-size:.9375rem;margin-bottom:14px}
+.test-txt{font-size:.9375rem;color:var(--gray-600);line-height:1.7;margin-bottom:18px;font-style:italic}
+.test-auth{display:flex;align-items:center;gap:12px}
+.tav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.875rem;flex-shrink:0}
+.tav-blue{background:linear-gradient(135deg,var(--blue),var(--blue-mid))}
+.tav-coral{background:linear-gradient(135deg,var(--coral),#ff8c82)}
+.tav-gold{background:linear-gradient(135deg,var(--gold),#fbbf24);color:var(--gray-800)!important}
+.t-name{font-weight:700;font-size:.9375rem;color:var(--gray-800)}
+.t-role{font-size:.8125rem;color:var(--gray-400)}
+
+/* CTA */
+.cta-strip{background:linear-gradient(135deg,var(--coral),#c94035);border-radius:var(--rxl);padding:52px 60px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.cta-strip h2{font-size:1.875rem;font-weight:800;color:#fff;margin-bottom:6px}
+.cta-strip p{color:rgba(255,255,255,.8);font-size:1.0625rem}
+
+/* FOOTER */
+.footer{background:var(--navy);padding:60px 0 28px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.foot-brand p{color:rgba(255,255,255,.45);font-size:.9375rem;line-height:1.7;margin-top:14px;max-width:280px}
+.foot-socials{display:flex;gap:10px;margin-top:18px}
+.fsoc{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);text-decoration:none;font-size:14px;font-weight:700;transition:all .15s}
+.fsoc:hover{background:rgba(255,255,255,.18);color:#fff}
+.foot-col-title{font-weight:700;color:#fff;margin-bottom:18px;font-size:.9375rem}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-links a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.9rem;transition:color .15s}
+.foot-links a:hover{color:rgba(255,255,255,.8)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:28px;display:flex;justify-content:space-between;align-items:center}
+.foot-bottom p{color:rgba(255,255,255,.3);font-size:.875rem}
+.foot-legal{display:flex;gap:22px}
+.foot-legal a{color:rgba(255,255,255,.3);text-decoration:none;font-size:.875rem;transition:color .15s}
+.foot-legal a:hover{color:rgba(255,255,255,.55)}
+
+@media(max-width:960px){
+  .hero-grid,.con-grid,.feat-grid,.test-grid,.org-promo{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .org-promo{padding:36px}.cta-strip{flex-direction:column;text-align:center}
+  .sec-hdr-row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-mark">B</div>
+        <span class="logo-text">Board<span>Pass</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Find Conventions</a></li>
+        <li><a href="convention-home.html">Convention Demo</a></li>
+        <li><a href="events-calendar.html">Events Calendar</a></li>
+        <li><a href="organizer-portal.html">For Organizers</a></li>
+        <li><a href="#">Pricing</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="#" class="btn btn-primary btn-sm">Get Started Free</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow"><span class="pulse"></span> 150+ conventions on the platform</div>
+        <h1>Your Next Board Game <span class="grad">Convention</span> Starts Here</h1>
+        <p class="hero-sub">Discover, register, and manage your entire convention experience in one place. From badge purchase to game scheduling — BoardPass has you covered.</p>
+        <div class="hero-btns">
+          <a href="#conventions" class="btn btn-coral btn-lg">Browse Conventions</a>
+          <a href="organizer-portal.html" class="btn btn-outline-white btn-lg">Run Your Convention →</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">150+</div><div class="stat-lbl">Active Conventions</div></div>
+          <div><div class="stat-num">42K+</div><div class="stat-lbl">Registered Attendees</div></div>
+          <div><div class="stat-num">8,200+</div><div class="stat-lbl">Events Scheduled</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="search-card">
+          <span style="font-size:20px;color:var(--gray-400)">🔍</span>
+          <input type="text" placeholder="Search by convention name, city, or game type…">
+          <button class="btn btn-primary">Search</button>
+        </div>
+        <div class="filter-chips">
+          <span class="chip on">🗓 This Summer</span>
+          <span class="chip">📍 Near Me</span>
+          <span class="chip">🎲 Strategy</span>
+          <span class="chip">👨‍👩‍👧 Family</span>
+          <span class="chip">🏆 Competitive</span>
+          <span class="chip">🆕 Just Listed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trusted">
+  <div class="container">
+    <div class="trusted-row">
+      <span class="trusted-lbl">Trusted By</span>
+      <div class="trusted-names">
+        <span class="trusted-name">MEEPLEWORLD</span>
+        <span class="trusted-name">DICE TOWER WEST</span>
+        <span class="trusted-name">STRATEGICON</span>
+        <span class="trusted-name">UNPUB NETWORK</span>
+        <span class="trusted-name">TABLETOP EXPO</span>
+        <span class="trusted-name">PAXBOARD</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UPCOMING CONVENTIONS -->
+<section class="section" id="conventions">
+  <div class="container">
+    <div class="sec-hdr-row">
+      <div>
+        <p class="sec-lbl">Discover Events</p>
+        <h2 class="sec-title">Upcoming Conventions</h2>
+        <p class="sec-sub">Browse conventions by location, date, or game type.</p>
+      </div>
+      <a href="#" class="btn btn-ghost">View All →</a>
+    </div>
+    <div class="con-grid">
+
+      <a href="convention-home.html" class="con-card">
+        <div class="con-img" style="background:linear-gradient(135deg,#1a3a6e,#2563EB)">
+          <div class="con-img-overlay">
+            <span class="date-badge feat-badge">⭐ Featured</span>
+            <span class="date-badge">Aug 14–17, 2026</span>
+          </div>
+        </div>
+        <div class="con-body">
+          <div class="con-loc">📍 Indianapolis, IN</div>
+          <div class="con-title">MeepleWorld 2026 — The Premier Gaming Weekend</div>
+          <div class="con-meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="avstack"><span class="av">JK</span><span class="av">LM</span><span class="av">+</span></div>
+              <span>1,840 attending</span>
+            </div>
+            <span class="con-price">from $45 <span>/ badge</span></span>
+          </div>
+        </div>
+        <div class="con-foot">
+          <div class="con-tags"><span class="tag tag-blue">Strategy</span><span class="tag tag-coral">Family</span><span class="tag tag-gold">Tournaments</span></div>
+          <div class="reg-ind"><span class="rdot"></span> Open</div>
+        </div>
+      </a>
+
+      <a href="convention-home.html" class="con-card">
+        <div class="con-img" style="background:linear-gradient(135deg,#3b1a6e,#7c3aed)">
+          <div class="con-img-overlay">
+            <span class="date-badge">Sep 5–7, 2026</span>
+          </div>
+        </div>
+        <div class="con-body">
+          <div class="con-loc">📍 Las Vegas, NV</div>
+          <div class="con-title">Dice Tower West 2026</div>
+          <div class="con-meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="avstack"><span class="av">AB</span><span class="av">CD</span><span class="av">+</span></div>
+              <span>956 attending</span>
+            </div>
+            <span class="con-price">from $60 <span>/ badge</span></span>
+          </div>
+        </div>
+        <div class="con-foot">
+          <div class="con-tags"><span class="tag tag-blue">Eurogames</span><span class="tag tag-gold">Publishers</span></div>
+          <div class="reg-ind"><span class="rdot lim"></span> Limited</div>
+        </div>
+      </a>
+
+      <a href="convention-home.html" class="con-card">
+        <div class="con-img" style="background:linear-gradient(135deg,#1a4a2e,#15803d)">
+          <div class="con-img-overlay">
+            <span class="date-badge">Oct 10–12, 2026</span>
+          </div>
+        </div>
+        <div class="con-body">
+          <div class="con-loc">📍 Columbus, OH</div>
+          <div class="con-title">Strategicon Fall Classic 2026</div>
+          <div class="con-meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="avstack"><span class="av">RK</span><span class="av">SL</span><span class="av">+</span></div>
+              <span>620 attending</span>
+            </div>
+            <span class="con-price">from $35 <span>/ badge</span></span>
+          </div>
+        </div>
+        <div class="con-foot">
+          <div class="con-tags"><span class="tag tag-blue">Wargames</span><span class="tag tag-coral">RPG</span></div>
+          <div class="reg-ind"><span class="rdot"></span> Open</div>
+        </div>
+      </a>
+
+      <a href="convention-home.html" class="con-card">
+        <div class="con-img" style="background:linear-gradient(135deg,#4a1a1a,#991b1b)">
+          <div class="con-img-overlay">
+            <span class="date-badge">Nov 7–9, 2026</span>
+          </div>
+        </div>
+        <div class="con-body">
+          <div class="con-loc">📍 Seattle, WA</div>
+          <div class="con-title">PNW Game Fest 2026</div>
+          <div class="con-meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="avstack"><span class="av">TW</span><span class="av">UX</span><span class="av">+</span></div>
+              <span>412 attending</span>
+            </div>
+            <span class="con-price">from $25 <span>/ badge</span></span>
+          </div>
+        </div>
+        <div class="con-foot">
+          <div class="con-tags"><span class="tag tag-gold">New Games</span><span class="tag tag-blue">Co-op</span></div>
+          <div class="reg-ind"><span class="rdot"></span> Open</div>
+        </div>
+      </a>
+
+      <a href="convention-home.html" class="con-card">
+        <div class="con-img" style="background:linear-gradient(135deg,#1a3a4a,#0369a1)">
+          <div class="con-img-overlay">
+            <span class="date-badge">Jan 23–25, 2027</span>
+          </div>
+        </div>
+        <div class="con-body">
+          <div class="con-loc">📍 Orlando, FL</div>
+          <div class="con-title">SunCon Winter Classic 2027</div>
+          <div class="con-meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="avstack"><span class="av">GH</span><span class="av">IJ</span><span class="av">+</span></div>
+              <span>780 attending</span>
+            </div>
+            <span class="con-price">from $40 <span>/ badge</span></span>
+          </div>
+        </div>
+        <div class="con-foot">
+          <div class="con-tags"><span class="tag tag-coral">Party</span><span class="tag tag-blue">Family</span></div>
+          <div class="reg-ind"><span class="rdot"></span> Open</div>
+        </div>
+      </a>
+
+      <a href="convention-home.html" class="con-card">
+        <div class="con-img" style="background:linear-gradient(135deg,#3a2a0a,#92400e)">
+          <div class="con-img-overlay">
+            <span class="date-badge">Feb 14–16, 2027</span>
+          </div>
+        </div>
+        <div class="con-body">
+          <div class="con-loc">📍 Austin, TX</div>
+          <div class="con-title">Lone Star Board Game Summit</div>
+          <div class="con-meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="avstack"><span class="av">PQ</span><span class="av">RS</span><span class="av">+</span></div>
+              <span>330 attending</span>
+            </div>
+            <span class="con-price">from $30 <span>/ badge</span></span>
+          </div>
+        </div>
+        <div class="con-foot">
+          <div class="con-tags"><span class="tag tag-gold">Thematic</span><span class="tag tag-blue">Deckbuilding</span></div>
+          <div class="reg-ind"><span class="rdot soon"></span> Reg Opens July</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section-sm" style="background:var(--gray-100)">
+  <div class="container">
+    <div class="sec-hdr" style="text-align:center">
+      <p class="sec-lbl">Getting Started</p>
+      <h2 class="sec-title">Convention day, perfectly planned</h2>
+      <p class="sec-sub" style="margin:0 auto">From discovery to game table in four simple steps.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Find Your Convention</div>
+        <div class="step-desc">Search by location, date, or game type. See what's happening near you or plan a trip across the country.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Buy Your Badge</div>
+        <div class="step-desc">Choose from multiple badge tiers. Group and family packages available. Secure checkout with QR code delivery.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Build Your Schedule</div>
+        <div class="step-desc">Browse official events and player-hosted sessions. Add to your personal calendar and get reminders.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Play &amp; Connect</div>
+        <div class="step-desc">Check in with your QR badge, host your own games, and connect with friends and fellow gamers on the floor.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTENDEE FEATURES -->
+<section class="section">
+  <div class="container">
+    <div class="sec-hdr">
+      <p class="sec-lbl">For Attendees</p>
+      <h2 class="sec-title">Everything you need for an epic convention weekend</h2>
+      <p class="sec-sub">Your personal convention command center. Plan before you go, navigate while you're there.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon fi-blue">🎫</div>
+        <div class="feat-title">Smart Badge Management</div>
+        <div class="feat-desc">Purchase and manage all your badges in one place. QR code check-in, family group linking, and digital wallet support.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-coral">📅</div>
+        <div class="feat-title">Personal Events Calendar</div>
+        <div class="feat-desc">Build your custom con schedule. Filter by game, type, and time slot. Get push notifications before your events start.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-gold">🎲</div>
+        <div class="feat-title">Host Your Own Games</div>
+        <div class="feat-desc">Submit player-hosted events, choose your game and table size, and manage sign-ups and waitlists directly from your account.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-blue">🗺️</div>
+        <div class="feat-title">Interactive Floor Plan</div>
+        <div class="feat-desc">Navigate with an interactive venue map. Find rooms, locate your table, and discover open gaming areas at a glance.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-coral">👨‍👩‍👧‍👦</div>
+        <div class="feat-title">Family &amp; Group Badges</div>
+        <div class="feat-desc">Link family members to your account. Manage junior badges, coordinate schedules, and check in together as a group.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon fi-gold">💬</div>
+        <div class="feat-title">Event Discussion Boards</div>
+        <div class="feat-desc">Chat with attendees before and during the convention. Find players for specific games, organize groups, and make new gaming friends.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZER PROMO -->
+<section class="section" style="background:var(--gray-100)">
+  <div class="container">
+    <div class="org-promo">
+      <div class="org-content">
+        <p class="sec-lbl" style="color:var(--gold)">For Convention Organizers</p>
+        <h2>Run your entire convention from one powerful platform</h2>
+        <p>Everything from badge sales to floor plan management. BoardPass handles the logistics so you can focus on creating unforgettable gaming experiences.</p>
+        <ul class="promo-list">
+          <li><span class="pcheck">✓</span> Online badge sales with flexible pricing tiers</li>
+          <li><span class="pcheck">✓</span> QR code check-in and on-site badge printing</li>
+          <li><span class="pcheck">✓</span> Event submission, approval &amp; auto-scheduling</li>
+          <li><span class="pcheck">✓</span> Interactive venue floor plan builder</li>
+          <li><span class="pcheck">✓</span> Hotel room block management</li>
+          <li><span class="pcheck">✓</span> Real-time revenue &amp; attendance analytics</li>
+          <li><span class="pcheck">✓</span> Attendee email blasts &amp; announcements</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="organizer-portal.html" class="btn btn-coral btn-lg">See Organizer Portal</a>
+          <a href="#" class="btn btn-outline-white btn-lg">View Pricing</a>
+        </div>
+      </div>
+      <div>
+        <div class="mock-dash">
+          <div class="mock-title">MeepleWorld 2026 — Dashboard</div>
+          <div class="mock-stats">
+            <div class="mock-stat"><div class="mock-num">1,840</div><div class="mock-lbl">Badges Sold</div></div>
+            <div class="mock-stat"><div class="mock-num">$82,500</div><div class="mock-lbl">Revenue</div></div>
+            <div class="mock-stat"><div class="mock-num">287</div><div class="mock-lbl">Events</div></div>
+            <div class="mock-stat"><div class="mock-num">92%</div><div class="mock-lbl">Check-in Rate</div></div>
+          </div>
+          <div class="mock-bars">
+            <div class="mock-bar-title">Badge Sales by Type</div>
+            <div class="mbi"><div class="mbl"><span>Weekend Pass</span><span>68%</span></div><div class="mb"><div class="mb-fill bb" style="width:68%"></div></div></div>
+            <div class="mbi"><div class="mbl"><span>VIP Experience</span><span>22%</span></div><div class="mb"><div class="mb-fill gc" style="width:22%"></div></div></div>
+            <div class="mbi"><div class="mbl"><span>Day Pass</span><span>10%</span></div><div class="mb"><div class="mb-fill rc" style="width:10%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="sec-hdr" style="text-align:center">
+      <p class="sec-lbl">Community Love</p>
+      <h2 class="sec-title">What our community says</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-txt">"BoardPass completely transformed how we run MeepleWorld. Badge sales are up 40%, check-in is effortless, and attendees love the event calendar."</p>
+        <div class="test-auth">
+          <div class="tav tav-blue">KM</div>
+          <div><div class="t-name">Karen Mitchell</div><div class="t-role">Organizer, MeepleWorld Convention</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-txt">"Finally a platform that understands board gamers! The event sign-up system is perfect, and being able to host my own game sessions is a game-changer."</p>
+        <div class="test-auth">
+          <div class="tav tav-coral">DL</div>
+          <div><div class="t-name">David Lee</div><div class="t-role">Convention Enthusiast &amp; Event Host</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-txt">"The family badge management is incredible. I handle all three kids' registrations in one place, link our schedules, and we check in together instantly."</p>
+        <div class="test-auth">
+          <div class="tav tav-gold">SC</div>
+          <div><div class="t-name">Sarah Chen</div><div class="t-role">Family Convention Attendee</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-strip">
+      <div>
+        <h2>Ready to find your next convention?</h2>
+        <p>Join 42,000+ board game fans already using BoardPass.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-shrink:0;flex-wrap:wrap">
+        <a href="#conventions" class="btn btn-white btn-lg">Browse Conventions</a>
+        <a href="organizer-portal.html" class="btn btn-outline-white btn-lg">I'm an Organizer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-mark">B</div>
+          <span class="logo-text" style="color:#fff">Board<span>Pass</span></span>
+        </a>
+        <p>The modern platform for board game conventions. Built by gamers, for gamers.</p>
+        <div class="foot-socials">
+          <a href="#" class="fsoc">𝕏</a>
+          <a href="#" class="fsoc">f</a>
+          <a href="#" class="fsoc">in</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">Attendees</div>
+        <ul class="foot-links">
+          <li><a href="#">Find Conventions</a></li>
+          <li><a href="#">My Badges</a></li>
+          <li><a href="#">My Calendar</a></li>
+          <li><a href="#">Host an Event</a></li>
+          <li><a href="#">Group Management</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-title">Organizers</div>
+        <ul class="foot-links">
+          <li><a href="#">Create Convention</a></li>
+          <li><a href="#">Badge Builder</a></li>
+          <li><a href="#">Event Management</a></li>
+          <li><a href="#">Floor Plan Tools</a></li>
+          <li><a href="#">Analytics &amp; Reports</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-title">Company</div>
+        <ul class="foot-links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">API Docs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 BoardPass, Inc. All rights reserved.</p>
+      <div class="foot-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events Calendar — MeepleWorld 2026 — BoardPass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B3E;--blue-dark:#1E40AF;--blue:#2563EB;--blue-mid:#3B82F6;
+  --blue-light:#DBEAFE;--blue-pale:#EFF6FF;
+  --coral:#F05A4F;--coral-dark:#C94035;--coral-light:#FEE2E0;
+  --gold:#F59E0B;--gold-dark:#B45309;--gold-light:#FEF3C7;
+  --green:#22C55E;--green-light:#DCFCE7;
+  --purple:#8B5CF6;--purple-light:#EDE9FE;
+  --white:#fff;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;
+  --gray-300:#CBD5E1;--gray-400:#94A3B8;--gray-500:#64748B;
+  --gray-600:#475569;--gray-700:#334155;--gray-800:#1E293B;--gray-900:#0F172A;
+  --filter-w:280px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.25}
+
+/* NAV */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-200)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1400px;margin:0 auto;padding:0 24px}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--blue-mid));display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif}
+.logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.125rem;color:var(--gray-900)}
+.logo-text span{color:var(--coral)}
+.nav-breadcrumb{display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--gray-400)}
+.nav-breadcrumb a{color:var(--gray-400);text-decoration:none;transition:color .15s}
+.nav-breadcrumb a:hover{color:var(--blue)}
+.sep{color:var(--gray-300)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-size:.9375rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all .2s;white-space:nowrap;font-family:'Inter',sans-serif}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:var(--coral-dark)}
+.btn-ghost{background:transparent;color:var(--gray-600);border:1.5px solid var(--gray-200)}
+.btn-ghost:hover{border-color:var(--gray-400);background:var(--gray-100)}
+.btn-sm{padding:7px 14px;font-size:.8125rem}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.tag-blue{background:var(--blue-light);color:var(--blue-dark)}
+.tag-coral{background:var(--coral-light);color:var(--coral-dark)}
+.tag-gold{background:var(--gold-light);color:var(--gold-dark)}
+.tag-green{background:var(--green-light);color:#15803D}
+.tag-purple{background:var(--purple-light);color:#5B21B6}
+.tag-gray{background:var(--gray-100);color:var(--gray-500)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:.75rem;font-weight:600}
+.pill-green{background:var(--green-light);color:#15803D}
+.pill-gold{background:var(--gold-light);color:var(--gold-dark)}
+.pill-coral{background:var(--coral-light);color:var(--coral-dark)}
+.pill-blue{background:var(--blue-light);color:var(--blue-dark)}
+.pdot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* PAGE HEADER */
+.page-header{background:linear-gradient(135deg,#0D1B3E,#162d6a);padding:28px 0}
+.ph-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1400px;margin:0 auto;padding:0 24px}
+.ph-con-name{font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px}
+.ph-title{font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:4px}
+.ph-meta{display:flex;gap:16px;flex-wrap:wrap}
+.ph-meta-item{font-size:.875rem;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:5px}
+.view-toggle{display:flex;gap:2px;background:rgba(255,255,255,.1);border-radius:9px;padding:3px}
+.vt-btn{padding:7px 14px;border-radius:7px;font-size:.875rem;font-weight:500;cursor:pointer;border:none;color:rgba(255,255,255,.65);background:transparent;font-family:'Inter',sans-serif;transition:all .15s}
+.vt-btn.active{background:rgba(255,255,255,.15);color:#fff;font-weight:600}
+
+/* MAIN LAYOUT */
+.cal-layout{display:flex;max-width:1400px;margin:0 auto;padding:0}
+.filter-panel{width:var(--filter-w);flex-shrink:0;background:#fff;border-right:1px solid var(--gray-200);min-height:calc(100vh - 130px);padding:20px;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+.events-area{flex:1;padding:20px 24px;overflow-y:auto}
+
+/* FILTERS */
+.filter-section{margin-bottom:24px}
+.filter-section-title{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px}
+.filter-search{display:flex;align-items:center;gap:8px;background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:9px;padding:8px 12px;margin-bottom:16px;transition:all .15s}
+.filter-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.filter-search input{border:none;outline:none;font-size:.875rem;background:transparent;flex:1;font-family:'Inter',sans-serif;color:var(--gray-800)}
+.filter-search input::placeholder{color:var(--gray-400)}
+
+/* FILTER CHECKBOXES */
+.filter-check-item{display:flex;align-items:center;justify-content:space-between;padding:6px 0;cursor:pointer}
+.filter-check-left{display:flex;align-items:center;gap:9px}
+.fchk{width:17px;height:17px;border:2px solid var(--gray-300);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;cursor:pointer}
+.fchk.on{background:var(--blue);border-color:var(--blue)}
+.fchk.on::after{content:'✓';color:#fff;font-size:.65rem;font-weight:800}
+.fchk-label{font-size:.875rem;color:var(--gray-700);font-weight:500}
+.fchk-count{font-size:.75rem;color:var(--gray-400);background:var(--gray-100);padding:1px 7px;border-radius:100px;font-weight:600}
+
+/* FILTER TOGGLE ROW */
+.filter-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0}
+.ft-label{font-size:.875rem;font-weight:500;color:var(--gray-700)}
+.ft-toggle{width:38px;height:20px;border-radius:100px;cursor:pointer;transition:all .2s;display:flex;align-items:center;padding:2px 3px}
+.ft-toggle.on{background:var(--blue);justify-content:flex-end}
+.ft-toggle.off{background:var(--gray-300);justify-content:flex-start}
+.ft-thumb{width:14px;height:14px;border-radius:50%;background:#fff}
+
+/* DAY SELECTOR */
+.day-selector{display:flex;gap:6px;margin-bottom:18px}
+.day-btn{flex:1;padding:9px 4px;text-align:center;border-radius:10px;cursor:pointer;border:1.5px solid var(--gray-200);background:#fff;transition:all .15s;font-family:'Inter',sans-serif}
+.day-btn:hover{border-color:var(--gray-300);background:var(--gray-50)}
+.day-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.day-btn-name{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-400);display:block}
+.day-btn.active .day-btn-name{color:rgba(255,255,255,.7)}
+.day-btn-num{font-size:1.125rem;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;color:var(--gray-800);display:block}
+.day-btn.active .day-btn-num{color:#fff}
+.day-btn-count{font-size:.7rem;color:var(--gray-400);display:block;margin-top:1px}
+.day-btn.active .day-btn-count{color:rgba(255,255,255,.6)}
+
+/* RESULTS BAR */
+.results-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.results-count{font-size:.9375rem;font-weight:600;color:var(--gray-700)}
+.results-count span{color:var(--gray-400);font-weight:400}
+.sort-select{padding:7px 28px 7px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:.875rem;font-family:'Inter',sans-serif;color:var(--gray-700);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394A3B8' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;outline:none;cursor:pointer}
+.active-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.af-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:.78rem;font-weight:600;background:var(--blue-light);color:var(--blue-dark);cursor:pointer}
+.af-chip:hover{background:var(--blue);color:#fff}
+.af-x{font-size:.9rem;font-weight:800;line-height:1}
+
+/* TIME BLOCK VIEW */
+.time-block{margin-bottom:28px}
+.time-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.time-label{font-size:.9375rem;font-weight:800;color:var(--gray-900);font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.time-line{flex:1;height:1px;background:var(--gray-200)}
+.time-count{font-size:.8125rem;color:var(--gray-400);white-space:nowrap}
+.events-row{display:flex;flex-direction:column;gap:10px}
+
+/* EVENT CARDS */
+.ev-card{background:#fff;border:1px solid var(--gray-200);border-radius:13px;padding:0;overflow:hidden;transition:all .22s;cursor:pointer;display:flex}
+.ev-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.09);border-color:var(--blue-light);transform:translateY(-1px)}
+.ev-card-accent{width:5px;flex-shrink:0}
+.accent-blue{background:var(--blue)}
+.accent-coral{background:var(--coral)}
+.accent-gold{background:var(--gold)}
+.accent-green{background:var(--green)}
+.accent-purple{background:var(--purple)}
+.ev-card-body{flex:1;padding:15px 18px;display:flex;gap:16px;align-items:flex-start}
+.ev-time-col{width:80px;flex-shrink:0;padding-top:2px}
+.ev-start{font-size:.9375rem;font-weight:700;color:var(--gray-900)}
+.ev-duration{font-size:.75rem;color:var(--gray-400);margin-top:2px}
+.ev-main{flex:1}
+.ev-title{font-size:.9375rem;font-weight:700;color:var(--gray-900);margin-bottom:5px;line-height:1.3}
+.ev-meta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ev-meta-item{display:flex;align-items:center;gap:4px;font-size:.8125rem;color:var(--gray-500)}
+.ev-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ev-desc{font-size:.8125rem;color:var(--gray-500);line-height:1.55}
+.ev-right{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-top:2px;min-width:100px}
+.ev-spots{font-size:.875rem;font-weight:700}
+.spots-open{color:#16a34a}
+.spots-lim{color:var(--gold-dark)}
+.spots-full{color:var(--coral-dark)}
+.ev-action{padding:7px 14px;border-radius:8px;font-size:.8125rem;font-weight:700;cursor:pointer;border:none;font-family:'Inter',sans-serif;white-space:nowrap;transition:all .15s}
+.ea-join{background:var(--blue);color:#fff}
+.ea-join:hover{background:var(--blue-dark)}
+.ea-full{background:var(--gray-100);color:var(--gray-400);cursor:not-allowed}
+.ea-free{background:var(--coral);color:#fff}
+.ea-free:hover{background:var(--coral-dark)}
+.ea-added{background:var(--green-light);color:#15803D}
+
+/* EVENT EXPANDED MODAL */
+.ev-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;display:none}
+.ev-modal{background:#fff;border-radius:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.2)}
+.modal-head{padding:24px 28px;border-bottom:1px solid var(--gray-100)}
+.modal-body{padding:24px 28px}
+.modal-close{float:right;background:var(--gray-100);border:none;border-radius:50%;width:32px;height:32px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-600);transition:all .15s}
+.modal-close:hover{background:var(--gray-200)}
+
+/* CALENDAR GRID VIEW */
+.cal-grid-view{display:none}
+.cal-header{display:grid;grid-template-columns:60px repeat(4,1fr);gap:4px;margin-bottom:4px}
+.cal-hcell{text-align:center;padding:8px;font-size:.78rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em}
+.cal-body{display:grid;grid-template-columns:60px repeat(4,1fr);gap:4px}
+.cal-time{padding:8px 0;font-size:.72rem;font-weight:600;color:var(--gray-400);text-align:right;padding-right:8px;line-height:1}
+.cal-cell{background:var(--gray-50);border-radius:6px;min-height:52px;padding:4px;position:relative;border:1px solid var(--gray-100)}
+.cal-event-block{border-radius:5px;padding:4px 7px;font-size:.72rem;font-weight:600;cursor:pointer;line-height:1.3;margin-bottom:3px}
+.ceb-blue{background:var(--blue-light);color:var(--blue-dark)}
+.ceb-coral{background:var(--coral-light);color:var(--coral-dark)}
+.ceb-gold{background:var(--gold-light);color:var(--gold-dark)}
+.ceb-green{background:var(--green-light);color:#15803D}
+.ceb-purple{background:var(--purple-light);color:#5B21B6}
+
+/* HOST EVENT CTA */
+.host-cta{background:linear-gradient(135deg,var(--navy),#162d6a);border-radius:16px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+.host-cta h3{font-size:1.125rem;font-weight:800;color:#fff;margin-bottom:4px}
+.host-cta p{font-size:.875rem;color:rgba(255,255,255,.65)}
+
+/* FILTER RANGE */
+.range-input{width:100%;accent-color:var(--blue);cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--gray-400);margin-top:4px}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--gray-200);margin:20px 0}
+
+@media(max-width:900px){
+  .cal-layout{flex-direction:column}
+  .filter-panel{width:100%;position:static;height:auto;border-right:none;border-bottom:1px solid var(--gray-200)}
+  .day-selector{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div style="display:flex;align-items:center;gap:16px">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-mark">B</div>
+        <span class="logo-text">Board<span>Pass</span></span>
+      </a>
+      <div class="nav-breadcrumb">
+        <span class="sep">/</span>
+        <a href="convention-home.html">MeepleWorld 2026</a>
+        <span class="sep">/</span>
+        <span style="color:var(--gray-700);font-weight:600">Events</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="#" class="btn btn-ghost btn-sm">📅 My Schedule (3)</a>
+      <a href="#" class="btn btn-coral btn-sm">+ Host an Event</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="ph-inner">
+    <div>
+      <div class="ph-con-name">MeepleWorld 2026 · Indianapolis, IN · Aug 14–17</div>
+      <div class="ph-title">Events Calendar</div>
+      <div class="ph-meta">
+        <span class="ph-meta-item">📅 287 events</span>
+        <span class="ph-meta-item">🎲 253 official</span>
+        <span class="ph-meta-item">👤 34 player-hosted</span>
+        <span class="ph-meta-item">🏆 12 tournaments</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="view-toggle">
+        <button class="vt-btn active" onclick="setView('list')">☰ List</button>
+        <button class="vt-btn" onclick="setView('grid')">⊞ Grid</button>
+        <button class="vt-btn" onclick="setView('calendar')">📅 Calendar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="cal-layout">
+
+  <!-- FILTER PANEL -->
+  <aside class="filter-panel">
+    <div class="filter-section">
+      <div class="filter-search">
+        <span style="font-size:15px;color:var(--gray-400)">🔍</span>
+        <input type="text" placeholder="Search events or games…" oninput="filterEvents()">
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Event Type</div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🏆 Official Events</span></div>
+        <span class="fchk-count">253</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">👤 Player-Hosted</span></div>
+        <span class="fchk-count">34</span>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:12px 0"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Category</div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🎲 Open Gaming</span></div>
+        <span class="fchk-count">142</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🏆 Tournaments</span></div>
+        <span class="fchk-count">36</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🎤 Panels &amp; Talks</span></div>
+        <span class="fchk-count">22</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🎮 Publisher Demos</span></div>
+        <span class="fchk-count">28</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">📚 Learn-to-Play</span></div>
+        <span class="fchk-count">31</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🎭 Special Events</span></div>
+        <span class="fchk-count">28</span>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:12px 0"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Game Genre</div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🌍 Eurogames</span></div>
+        <span class="fchk-count">84</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">⚔️ Thematic / Ameritrash</span></div>
+        <span class="fchk-count">62</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🃏 Deck-building</span></div>
+        <span class="fchk-count">41</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🤝 Co-op</span></div>
+        <span class="fchk-count">38</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🧩 Abstract</span></div>
+        <span class="fchk-count">22</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🎲 Party Games</span></div>
+        <span class="fchk-count">19</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🗺 Wargames</span></div>
+        <span class="fchk-count">14</span>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">👶 Family / Kids</span></div>
+        <span class="fchk-count">18</span>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:12px 0"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Player Count</div>
+      <div style="padding:4px 0 8px">
+        <input type="range" min="1" max="10" value="6" class="range-input" id="player-count-range">
+        <div class="range-labels"><span>1</span><span>Up to <strong id="player-count-val">6</strong></span><span>10+</span></div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:12px 0"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Duration</div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">⚡ Under 1 hour</span></div>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🕐 1–2 hours</span></div>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🕒 2–4 hours</span></div>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">🕕 4+ hours</span></div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:12px 0"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Availability</div>
+      <div class="filter-toggle-row">
+        <span class="ft-label">Open spots only</span>
+        <div class="ft-toggle off" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="ft-thumb"></div></div>
+      </div>
+      <div class="filter-toggle-row">
+        <span class="ft-label">Free to join</span>
+        <div class="ft-toggle off" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="ft-thumb"></div></div>
+      </div>
+      <div class="filter-toggle-row">
+        <span class="ft-label">Added to my schedule</span>
+        <div class="ft-toggle off" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="ft-thumb"></div></div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:12px 0"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Location</div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">Main Gaming Hall</span></div>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">Tournament Hall</span></div>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">Panel Rooms A &amp; B</span></div>
+      </div>
+      <div class="filter-check-item" onclick="toggleFilter(this)">
+        <div class="filter-check-left"><div class="fchk on"></div><span class="fchk-label">Publisher Demo Area</span></div>
+      </div>
+    </div>
+
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px">Reset All Filters</button>
+  </aside>
+
+  <!-- EVENTS AREA -->
+  <div class="events-area">
+
+    <!-- DAY SELECTOR -->
+    <div class="day-selector" id="day-selector">
+      <button class="day-btn active" onclick="selectDay(this)">
+        <span class="day-btn-name">All</span>
+        <span class="day-btn-num">—</span>
+        <span class="day-btn-count">287 events</span>
+      </button>
+      <button class="day-btn" onclick="selectDay(this)">
+        <span class="day-btn-name">Thu</span>
+        <span class="day-btn-num">14</span>
+        <span class="day-btn-count">42 events</span>
+      </button>
+      <button class="day-btn" onclick="selectDay(this)">
+        <span class="day-btn-name">Fri</span>
+        <span class="day-btn-num">15</span>
+        <span class="day-btn-count">98 events</span>
+      </button>
+      <button class="day-btn" onclick="selectDay(this)">
+        <span class="day-btn-name">Sat</span>
+        <span class="day-btn-num">16</span>
+        <span class="day-btn-count">104 events</span>
+      </button>
+      <button class="day-btn" onclick="selectDay(this)">
+        <span class="day-btn-name">Sun</span>
+        <span class="day-btn-num">17</span>
+        <span class="day-btn-count">43 events</span>
+      </button>
+    </div>
+
+    <!-- HOST YOUR OWN CTA -->
+    <div class="host-cta">
+      <div>
+        <h3>Want to host a game?</h3>
+        <p>Submit your own event — open gaming session, strategy deep-dive, or a learn-to-play. Free for all badge holders.</p>
+      </div>
+      <button class="btn btn-coral">+ Submit Player-Hosted Event</button>
+    </div>
+
+    <!-- RESULTS BAR -->
+    <div class="results-bar">
+      <div class="results-count">Showing <strong>287 events</strong> <span>· Aug 14–17, 2026</span></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <select class="sort-select">
+          <option>Sort: Start Time</option>
+          <option>Sort: Popularity</option>
+          <option>Sort: Spots Remaining</option>
+          <option>Sort: Duration</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ACTIVE FILTERS -->
+    <div class="active-filters">
+      <span class="af-chip">🏆 Official <span class="af-x">×</span></span>
+      <span class="af-chip">👤 Player-Hosted <span class="af-x">×</span></span>
+      <span class="af-chip">🌍 Eurogames <span class="af-x">×</span></span>
+      <span class="af-chip">Aug 14–17 <span class="af-x">×</span></span>
+    </div>
+
+    <!-- LIST VIEW -->
+    <div id="list-view">
+
+      <!-- THURSDAY -->
+      <div class="time-block">
+        <div class="time-header">
+          <span class="time-label">Thursday, Aug 14</span>
+          <div class="time-line"></div>
+          <span class="time-count">42 events</span>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">4:00 PM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card" onclick="openModal('opening')">
+            <div class="ev-card-accent accent-coral"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col">
+                <div class="ev-start">4:00 PM</div>
+                <div class="ev-duration">2 hrs</div>
+              </div>
+              <div class="ev-main">
+                <div class="ev-title">Opening Ceremonies &amp; Welcome Reception</div>
+                <div class="ev-meta-row">
+                  <span class="ev-meta-item">📍 Main Gaming Hall</span>
+                  <span class="ev-meta-item">👥 All Attendees</span>
+                </div>
+                <div class="ev-tags">
+                  <span class="tag tag-coral">🎭 Special</span>
+                  <span class="tag tag-blue">Official</span>
+                </div>
+                <div class="ev-desc">Kick off MeepleWorld 2026 with a welcome address from the organizers, prize announcements, and the ceremonial first move of the weekend's Wingspan Championship.</div>
+              </div>
+              <div class="ev-right">
+                <div class="ev-spots spots-open">Open to all</div>
+                <button class="ev-action ea-added">✓ Added</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">6:00 PM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card" onclick="openModal('open-gaming-thu')">
+            <div class="ev-card-accent accent-blue"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col">
+                <div class="ev-start">6:00 PM</div>
+                <div class="ev-duration">Until 2am</div>
+              </div>
+              <div class="ev-main">
+                <div class="ev-title">Open Gaming — All Night Thursday Session</div>
+                <div class="ev-meta-row">
+                  <span class="ev-meta-item">📍 Main Gaming Hall</span>
+                  <span class="ev-meta-item">👥 Unlimited</span>
+                  <span class="ev-meta-item">📖 Library open</span>
+                </div>
+                <div class="ev-tags">
+                  <span class="tag tag-blue">🎲 Open Gaming</span>
+                  <span class="tag tag-blue">Official</span>
+                </div>
+                <div class="ev-desc">Bring your own games or borrow from the 842-game library. All genres welcome — tables pre-sorted by game weight.</div>
+              </div>
+              <div class="ev-right">
+                <div class="ev-spots spots-open">Walk-in</div>
+                <button class="ev-action ea-join">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="ev-card">
+            <div class="ev-card-accent accent-purple"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col">
+                <div class="ev-start">7:00 PM</div>
+                <div class="ev-duration">2 hrs</div>
+              </div>
+              <div class="ev-main">
+                <div class="ev-title">Galaxy Brain Preview Night — Unreleased Titles Showcase</div>
+                <div class="ev-meta-row">
+                  <span class="ev-meta-item">📍 Publisher Demo Area</span>
+                  <span class="ev-meta-item">👥 80 seats</span>
+                </div>
+                <div class="ev-tags">
+                  <span class="tag tag-purple">🎮 Publisher Demo</span>
+                  <span class="tag tag-blue">Official</span>
+                </div>
+                <div class="ev-desc">Exclusive first look at 6 unreleased 2026/2027 titles from attending publishers. Ticket required, included with all badges.</div>
+              </div>
+              <div class="ev-right">
+                <div class="ev-spots spots-lim">38 / 80</div>
+                <button class="ev-action ea-join">+ Join</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRIDAY -->
+      <div class="time-block">
+        <div class="time-header">
+          <span class="time-label">Friday, Aug 15</span>
+          <div class="time-line"></div>
+          <span class="time-count">98 events</span>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">8:00 AM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card">
+            <div class="ev-card-accent accent-blue"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">8:00 AM</div><div class="ev-duration">All day</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Open Gaming — Main Hall (All Day)</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Main Gaming Hall</span><span class="ev-meta-item">👥 500 tables</span></div>
+                <div class="ev-tags"><span class="tag tag-blue">🎲 Open Gaming</span><span class="tag tag-blue">Official</span></div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">Walk-in</div><button class="ev-action ea-join">+ Add</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">10:00 AM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card">
+            <div class="ev-card-accent accent-gold"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">10:00 AM</div><div class="ev-duration">4 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Wingspan Championship — Open Division Round 1</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Tournament Hall</span><span class="ev-meta-item">👥 64 players</span><span class="ev-meta-item">⚡ Competitive</span></div>
+                <div class="ev-tags"><span class="tag tag-gold">🏆 Tournament</span><span class="tag tag-blue">Official</span><span class="tag tag-blue">Eurogames</span></div>
+                <div class="ev-desc">Round 1 of the Open Wingspan Championship. Swiss-system tournament, 4 rounds. Cash prize pool of $500. Pre-registration required.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-full">64 / 64</div><button class="ev-action ea-full" disabled>Full</button></div>
+            </div>
+          </div>
+          <div class="ev-card">
+            <div class="ev-card-accent accent-green"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">10:00 AM</div><div class="ev-duration">1.5 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Ticket to Ride: Learn-to-Play for Beginners</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Panel Room B</span><span class="ev-meta-item">👥 Up to 5</span></div>
+                <div class="ev-tags"><span class="tag tag-green">📚 Learn-to-Play</span><span class="tag tag-coral">Player-Hosted</span></div>
+                <div class="ev-desc">Hosted by Sarah W. Perfect for first-timers! All components provided. No experience needed.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">1 / 5</div><button class="ev-action ea-free">+ Free</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">2:00 PM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card">
+            <div class="ev-card-accent accent-gold"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">2:00 PM</div><div class="ev-duration">1.5 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Publisher Spotlight Panel: Stonemaier Games — What's Next in 2026–27</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Panel Room A</span><span class="ev-meta-item">👥 80 seats</span></div>
+                <div class="ev-tags"><span class="tag tag-gold">🎤 Panel</span><span class="tag tag-blue">Official</span><span class="tag tag-blue">Eurogames</span></div>
+                <div class="ev-desc">Jamey Stegmaier presents upcoming 2026–27 titles, design insights, and takes Q&amp;A from the audience. Includes a sneak peek at an unannounced game.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-lim">62 / 80</div><button class="ev-action ea-join">+ Join</button></div>
+            </div>
+          </div>
+          <div class="ev-card">
+            <div class="ev-card-accent accent-coral"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">2:00 PM</div><div class="ev-duration">2 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Dead of Winter Co-op Mega-Session — 8 Players</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Main Hall · Table 14</span><span class="ev-meta-item">👥 8 players</span></div>
+                <div class="ev-tags"><span class="tag tag-coral">Player-Hosted</span><span class="tag tag-blue">🤝 Co-op</span><span class="tag tag-blue">Thematic</span></div>
+                <div class="ev-desc">Hosted by Kevin T. Bring your inner betrayer — or at least pretend you don't have one. All components provided, experience with hidden traitor games welcome.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">3 / 8</div><button class="ev-action ea-free">+ Free</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">7:00 PM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card">
+            <div class="ev-card-accent accent-gold"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">7:00 PM</div><div class="ev-duration">3 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Terraforming Mars: Ares Expedition Grand Prix — Round 1</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Tournament Hall</span><span class="ev-meta-item">👥 32 players</span></div>
+                <div class="ev-tags"><span class="tag tag-gold">🏆 Tournament</span><span class="tag tag-blue">Official</span><span class="tag tag-blue">Eurogames</span></div>
+                <div class="ev-desc">Speed variant. 45-minute rounds. Prizes up to $300. Top 8 advance to Saturday finals. Entry fee included with badge.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">12 / 32</div><button class="ev-action ea-join">+ Join</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SATURDAY -->
+      <div class="time-block">
+        <div class="time-header">
+          <span class="time-label">Saturday, Aug 16</span>
+          <div class="time-line"></div>
+          <span class="time-count">104 events</span>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">10:00 AM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card">
+            <div class="ev-card-accent accent-green"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">10:00 AM</div><div class="ev-duration">2.5 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Arkham Horror: The Card Game — Learn-to-Play (Official)</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Panel Room B</span><span class="ev-meta-item">👥 40 seats</span></div>
+                <div class="ev-tags"><span class="tag tag-green">📚 Learn-to-Play</span><span class="tag tag-blue">Official</span><span class="tag tag-blue">Co-op</span></div>
+                <div class="ev-desc">Fantasy Flight Games demo crew runs a complete Learn-to-Play session with pre-built decks and official rules support. New players welcome.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-lim">38 / 40</div><button class="ev-action ea-join">+ Join</button></div>
+            </div>
+          </div>
+          <div class="ev-card">
+            <div class="ev-card-accent accent-coral"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">10:00 AM</div><div class="ev-duration">2 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Pandemic Legacy Season 1 Marathon — Looking for Co-pilots</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Main Hall · Table 87</span><span class="ev-meta-item">👥 4 players</span></div>
+                <div class="ev-tags"><span class="tag tag-coral">Player-Hosted</span><span class="tag tag-blue">Co-op</span><span class="tag tag-blue">Thematic</span></div>
+                <div class="ev-desc">Hosted by Alex M. Continuing our campaign from home — joining team needs Months 1–6 context. Detailed briefing provided for new players.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">1 / 4</div><button class="ev-action ea-free">+ Free</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">2:00 PM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card">
+            <div class="ev-card-accent accent-coral"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">2:00 PM</div><div class="ev-duration">2 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Advanced Wingspan Strategy Session — Expert Level Discussion</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Main Hall · Table 42</span><span class="ev-meta-item">👥 6 max</span></div>
+                <div class="ev-tags"><span class="tag tag-coral">Player-Hosted</span><span class="tag tag-blue">Eurogames</span></div>
+                <div class="ev-desc">Hosted by Marcus D. Deep dive into bird synergies, Oceania integration, and end-game scoring optimization. Wingspan experience preferred.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">0 / 6</div><button class="ev-action ea-free">+ Free</button></div>
+            </div>
+          </div>
+          <div class="ev-card">
+            <div class="ev-card-accent accent-gold"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">2:00 PM</div><div class="ev-duration">1 hr</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Design Forum: Balancing Worker Placement Mechanics</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Panel Room A</span><span class="ev-meta-item">👥 60 seats</span></div>
+                <div class="ev-tags"><span class="tag tag-gold">🎤 Panel</span><span class="tag tag-blue">Official</span></div>
+                <div class="ev-desc">Three professional game designers discuss design challenges in worker placement. Q&amp;A at the end. Free with any badge.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">27 / 60</div><button class="ev-action ea-join">+ Join</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">6:00 PM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card">
+            <div class="ev-card-accent accent-gold"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">6:00 PM</div><div class="ev-duration">3 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Terraforming Mars Grand Prix — Finals &amp; Awards</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Tournament Hall</span><span class="ev-meta-item">👥 8 finalists</span></div>
+                <div class="ev-tags"><span class="tag tag-gold">🏆 Tournament</span><span class="tag tag-blue">Official</span></div>
+                <div class="ev-desc">Top 8 from Friday's rounds compete for the Championship Trophy and $300 cash prize. Spectators welcome — gallery seating available.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">Spectate</div><button class="ev-action ea-join">+ Watch</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUNDAY -->
+      <div class="time-block">
+        <div class="time-header">
+          <span class="time-label">Sunday, Aug 17</span>
+          <div class="time-line"></div>
+          <span class="time-count">43 events</span>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">10:00 AM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card">
+            <div class="ev-card-accent accent-blue"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">10:00 AM</div><div class="ev-duration">2 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Sunday Smorgasbord — Try 5 Games in 2 Hours (Speed Format)</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Panel Room B</span><span class="ev-meta-item">👥 30 seats</span></div>
+                <div class="ev-tags"><span class="tag tag-blue">🎲 Open Gaming</span><span class="tag tag-blue">Official</span><span class="tag tag-green">Family</span></div>
+                <div class="ev-desc">Curated selection of 5 light-to-medium games, 20 minutes each. Great for discovering new titles before you buy.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">12 / 30</div><button class="ev-action ea-join">+ Join</button></div>
+            </div>
+          </div>
+          <div class="ev-card">
+            <div class="ev-card-accent accent-coral"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">11:00 AM</div><div class="ev-duration">2.5 hrs</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Root: Beginner-Friendly Open Game — All Factions Welcome</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Main Hall · Table 22</span><span class="ev-meta-item">👥 4 players</span></div>
+                <div class="ev-tags"><span class="tag tag-coral">Player-Hosted</span><span class="tag tag-blue">Thematic</span><span class="tag tag-blue">Eurogames</span></div>
+                <div class="ev-desc">Hosted by Dana L. All factions provided. Beginner-friendly, rules explanation included. Perfect for first-time Root players.</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">0 / 4</div><button class="ev-action ea-free">+ Free</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-header" style="margin-top:14px">
+          <span style="font-size:.8125rem;font-weight:600;color:var(--gray-500)">4:00 PM</span>
+          <div class="time-line" style="background:var(--gray-100)"></div>
+        </div>
+        <div class="events-row">
+          <div class="ev-card">
+            <div class="ev-card-accent accent-coral"></div>
+            <div class="ev-card-body">
+              <div class="ev-time-col"><div class="ev-start">4:00 PM</div><div class="ev-duration">1 hr</div></div>
+              <div class="ev-main">
+                <div class="ev-title">Closing Ceremony &amp; Convention Raffle — See You Next Year!</div>
+                <div class="ev-meta-row"><span class="ev-meta-item">📍 Main Gaming Hall</span><span class="ev-meta-item">👥 All Attendees</span></div>
+                <div class="ev-tags"><span class="tag tag-coral">🎭 Special</span><span class="tag tag-blue">Official</span></div>
+                <div class="ev-desc">Convention closes with a final raffle featuring games from our publisher sponsors. All badge holders eligible. Must be present to win!</div>
+              </div>
+              <div class="ev-right"><div class="ev-spots spots-open">Open to all</div><button class="ev-action ea-added">✓ Added</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /list-view -->
+
+    <!-- CALENDAR VIEW -->
+    <div id="calendar-view" style="display:none">
+      <div style="overflow-x:auto">
+        <div class="cal-header">
+          <div></div>
+          <div class="cal-hcell">Thu Aug 14</div>
+          <div class="cal-hcell">Fri Aug 15</div>
+          <div class="cal-hcell">Sat Aug 16</div>
+          <div class="cal-hcell">Sun Aug 17</div>
+        </div>
+        <div class="cal-body">
+          <div class="cal-time">8 AM</div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-blue">🎲 Open Gaming All Day</div></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-blue">🎲 Open Gaming All Day</div></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-blue">🎲 Open Gaming</div></div>
+
+          <div class="cal-time">10 AM</div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-gold">🏆 Wingspan Champ R1</div><div class="cal-event-block ceb-green">📚 Ticket to Ride LTP</div></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-green">📚 Arkham LTP</div><div class="cal-event-block ceb-coral">Pandemic Legacy</div></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-blue">Sunday Smorgasbord</div></div>
+
+          <div class="cal-time">12 PM</div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-coral">Root Beginner</div></div>
+
+          <div class="cal-time">2 PM</div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-gold">🎤 Stonemaier Panel</div><div class="cal-event-block ceb-coral">Dead of Winter 8P</div></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-coral">Wingspan Strategy</div><div class="cal-event-block ceb-gold">🎤 Design Forum</div></div>
+          <div class="cal-cell"></div>
+
+          <div class="cal-time">4 PM</div>
+          <div class="cal-cell"><div class="cal-event-block ceb-coral">🎭 Opening Ceremony</div></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-coral">🎭 Closing Ceremony</div></div>
+
+          <div class="cal-time">6 PM</div>
+          <div class="cal-cell"><div class="cal-event-block ceb-blue">🎲 Open Gaming</div></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-gold">🏆 TM Grand Prix R1</div></div>
+          <div class="cal-cell"><div class="cal-event-block ceb-gold">🏆 TM Finals &amp; Awards</div></div>
+          <div class="cal-cell"></div>
+
+          <div class="cal-time">8 PM</div>
+          <div class="cal-cell"><div class="cal-event-block ceb-purple">🎮 Galaxy Brain Preview</div></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+          <div class="cal-cell"></div>
+        </div>
+      </div>
+    </div><!-- /calendar-view -->
+
+    <!-- GRID VIEW -->
+    <div id="grid-view" style="display:none">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+        <!-- Same events rendered as smaller cards -->
+        <div style="background:#fff;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+          <div style="height:4px;background:var(--coral)"></div>
+          <div style="padding:14px 16px">
+            <div style="font-size:.78rem;font-weight:600;color:var(--gray-400);margin-bottom:6px">🎭 Thu 4:00 PM · 2 hrs</div>
+            <div style="font-size:.9375rem;font-weight:700;color:var(--gray-900);margin-bottom:8px;line-height:1.3">Opening Ceremonies &amp; Welcome Reception</div>
+            <div style="font-size:.8125rem;color:var(--gray-500);margin-bottom:10px">📍 Main Gaming Hall</div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;gap:5px"><span class="tag tag-coral">Special</span><span class="tag tag-blue">Official</span></div>
+              <span style="font-size:.8125rem;font-weight:700;color:#16a34a">Open to all</span>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+          <div style="height:4px;background:var(--gold)"></div>
+          <div style="padding:14px 16px">
+            <div style="font-size:.78rem;font-weight:600;color:var(--gray-400);margin-bottom:6px">🏆 Fri 10:00 AM · 4 hrs</div>
+            <div style="font-size:.9375rem;font-weight:700;color:var(--gray-900);margin-bottom:8px;line-height:1.3">Wingspan Championship — Open Division Round 1</div>
+            <div style="font-size:.8125rem;color:var(--gray-500);margin-bottom:10px">📍 Tournament Hall</div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;gap:5px"><span class="tag tag-gold">Tournament</span></div>
+              <span style="font-size:.8125rem;font-weight:700;color:var(--coral-dark)">64/64 FULL</span>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+          <div style="height:4px;background:var(--blue)"></div>
+          <div style="padding:14px 16px">
+            <div style="font-size:.78rem;font-weight:600;color:var(--gray-400);margin-bottom:6px">🎤 Fri 2:00 PM · 1.5 hrs</div>
+            <div style="font-size:.9375rem;font-weight:700;color:var(--gray-900);margin-bottom:8px;line-height:1.3">Publisher Spotlight: Stonemaier Games</div>
+            <div style="font-size:.8125rem;color:var(--gray-500);margin-bottom:10px">📍 Panel Room A</div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;gap:5px"><span class="tag tag-gold">Panel</span></div>
+              <span style="font-size:.8125rem;font-weight:700;color:var(--gold-dark)">62/80</span>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+          <div style="height:4px;background:var(--coral)"></div>
+          <div style="padding:14px 16px">
+            <div style="font-size:.78rem;font-weight:600;color:var(--gray-400);margin-bottom:6px">👤 Sat 2:00 PM · 2 hrs</div>
+            <div style="font-size:.9375rem;font-weight:700;color:var(--gray-900);margin-bottom:8px;line-height:1.3">Advanced Wingspan Strategy Session</div>
+            <div style="font-size:.8125rem;color:var(--gray-500);margin-bottom:10px">📍 Main Hall · Table 42</div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;gap:5px"><span class="tag tag-coral">Player-Hosted</span></div>
+              <span style="font-size:.8125rem;font-weight:700;color:#16a34a">0/6 Free!</span>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+          <div style="height:4px;background:var(--green)"></div>
+          <div style="padding:14px 16px">
+            <div style="font-size:.78rem;font-weight:600;color:var(--gray-400);margin-bottom:6px">📚 Sat 10:00 AM · 2.5 hrs</div>
+            <div style="font-size:.9375rem;font-weight:700;color:var(--gray-900);margin-bottom:8px;line-height:1.3">Arkham Horror LCG — Learn-to-Play</div>
+            <div style="font-size:.8125rem;color:var(--gray-500);margin-bottom:10px">📍 Panel Room B</div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;gap:5px"><span class="tag tag-green">Learn-to-Play</span></div>
+              <span style="font-size:.8125rem;font-weight:700;color:var(--gold-dark)">38/40</span>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+          <div style="height:4px;background:var(--gold)"></div>
+          <div style="padding:14px 16px">
+            <div style="font-size:.78rem;font-weight:600;color:var(--gray-400);margin-bottom:6px">🏆 Sat 6:00 PM · 3 hrs</div>
+            <div style="font-size:.9375rem;font-weight:700;color:var(--gray-900);margin-bottom:8px;line-height:1.3">Terraforming Mars Grand Prix Finals &amp; Awards</div>
+            <div style="font-size:.8125rem;color:var(--gray-500);margin-bottom:10px">📍 Tournament Hall</div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;gap:5px"><span class="tag tag-gold">Tournament</span></div>
+              <span style="font-size:.8125rem;font-weight:700;color:#16a34a">Spectate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /grid-view -->
+
+  </div><!-- /events-area -->
+</div><!-- /cal-layout -->
+
+<!-- EVENT MODAL -->
+<div class="ev-modal-overlay" id="ev-modal" onclick="if(event.target===this)closeModal()">
+  <div class="ev-modal">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <span class="tag tag-coral">🎭 Special</span>
+        <span class="tag tag-blue">Official</span>
+      </div>
+      <h2 style="font-size:1.375rem;font-weight:800;color:var(--gray-900);margin-bottom:8px">Opening Ceremonies &amp; Welcome Reception</h2>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <span style="font-size:.875rem;color:var(--gray-500);display:flex;align-items:center;gap:5px">📅 Thursday Aug 14 · 4:00 PM – 6:00 PM</span>
+        <span style="font-size:.875rem;color:var(--gray-500);display:flex;align-items:center;gap:5px">📍 Main Gaming Hall</span>
+        <span style="font-size:.875rem;color:var(--gray-500);display:flex;align-items:center;gap:5px">⏱ 2 hours</span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:.9375rem;color:var(--gray-700);line-height:1.7;margin-bottom:20px">Kick off MeepleWorld 2026 with a welcome address from the organizers, prize announcements for the weekend's tournaments, and the ceremonial first move of the Wingspan Championship. Light refreshments provided.</p>
+      <div style="background:var(--green-light);border-radius:10px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:1.25rem">✓</span>
+        <div><div style="font-weight:700;color:#15803D;font-size:.9375rem">Open to all badge holders</div><div style="font-size:.8125rem;color:#15803D">No registration required — just show up!</div></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-coral" style="flex:1;justify-content:center">✓ Add to My Schedule</button>
+        <button class="btn btn-ghost" style="flex:1;justify-content:center">💬 Discussion</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function setView(view) {
+  document.querySelectorAll('.vt-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('list-view').style.display = (view==='list') ? 'block' : 'none';
+  document.getElementById('calendar-view').style.display = (view==='calendar') ? 'block' : 'none';
+  document.getElementById('grid-view').style.display = (view==='grid') ? 'block' : 'none';
+}
+
+function selectDay(el) {
+  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleFilter(el) {
+  const chk = el.querySelector('.fchk');
+  if(chk) chk.classList.toggle('on');
+}
+
+function openModal(id) {
+  document.getElementById('ev-modal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('ev-modal').style.display = 'none';
+}
+
+document.getElementById('player-count-range').addEventListener('input', function() {
+  document.getElementById('player-count-val').textContent = this.value;
+});
+
+document.addEventListener('keydown', function(e) {
+  if(e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>

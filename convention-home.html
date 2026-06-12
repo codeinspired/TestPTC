@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeepleWorld 2026 — BoardPass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B3E;--blue-dark:#1E40AF;--blue:#2563EB;--blue-mid:#3B82F6;
+  --blue-light:#DBEAFE;--blue-pale:#EFF6FF;
+  --coral:#F05A4F;--coral-dark:#C94035;--coral-light:#FEE2E0;
+  --gold:#F59E0B;--gold-dark:#B45309;--gold-light:#FEF3C7;
+  --green:#22C55E;--green-light:#DCFCE7;
+  --white:#fff;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;
+  --gray-300:#CBD5E1;--gray-400:#94A3B8;--gray-500:#64748B;
+  --gray-600:#475569;--gray-700:#334155;--gray-800:#1E293B;--gray-900:#0F172A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.25}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-200)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--blue-mid));display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif}
+.logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.125rem;color:var(--gray-900)}
+.logo-text span{color:var(--coral)}
+.back-link{display:flex;align-items:center;gap:6px;color:var(--gray-500);font-size:.875rem;font-weight:500;text-decoration:none;padding:7px 12px;border-radius:8px;transition:all .15s}
+.back-link:hover{background:var(--gray-100);color:var(--gray-800)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:8px;font-size:.9375rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all .2s;white-space:nowrap;font-family:'Inter',sans-serif}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:var(--coral-dark);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--gray-600);border:1.5px solid var(--gray-200)}
+.btn-ghost:hover{border-color:var(--gray-400);background:var(--gray-100)}
+.btn-outline-white{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.btn-outline-white:hover{background:rgba(255,255,255,.22)}
+.btn-sm{padding:8px 16px;font-size:.8125rem}
+.btn-lg{padding:14px 28px;font-size:1.0625rem;border-radius:10px}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tag-blue{background:var(--blue-light);color:var(--blue-dark)}
+.tag-coral{background:var(--coral-light);color:var(--coral-dark)}
+.tag-gold{background:var(--gold-light);color:var(--gold-dark)}
+.tag-green{background:var(--green-light);color:#15803D}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:.75rem;font-weight:600}
+.pill-green{background:var(--green-light);color:#15803D}
+.pill-gold{background:var(--gold-light);color:var(--gold-dark)}
+.pill-coral{background:var(--coral-light);color:var(--coral-dark)}
+.pill-blue{background:var(--blue-light);color:var(--blue-dark)}
+.pdot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* HERO */
+.con-hero{background:linear-gradient(160deg,#0a1428 0%,#0d1f5e 50%,#1a3a80 100%);padding:0;position:relative;overflow:hidden}
+.con-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(245,158,11,.1),transparent 55%),radial-gradient(ellipse at 10% 80%,rgba(240,90,79,.08),transparent 45%)}
+.hero-inner{position:relative;z-index:1;padding:52px 0 0}
+.hero-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.con-badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--gray-900);padding:5px 12px;border-radius:100px;font-size:.78rem;font-weight:700}
+.con-badge2{background:rgba(255,255,255,.15);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);padding:5px 12px;border-radius:100px;font-size:.78rem;font-weight:500}
+.con-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:12px;letter-spacing:-.02em}
+.hero-meta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.hero-meta-item{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.75);font-size:.9375rem}
+.hero-meta-item strong{color:#fff}
+.hero-desc{font-size:1.0625rem;color:rgba(255,255,255,.7);max-width:560px;line-height:1.7;margin-bottom:32px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+.hero-tabs{display:flex;gap:2px;position:relative;z-index:1}
+.htab{padding:12px 20px;font-size:.9375rem;font-weight:500;color:rgba(255,255,255,.65);cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;margin-bottom:0}
+.htab:hover{color:rgba(255,255,255,.9)}
+.htab.active{color:#fff;border-bottom-color:var(--gold);font-weight:700}
+
+/* COUNTDOWN */
+.countdown{display:flex;gap:20px}
+.cdown-item{text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 16px;min-width:64px}
+.cdown-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.875rem;font-weight:800;color:#fff;line-height:1}
+.cdown-lbl{font-size:.7rem;color:rgba(255,255,255,.5);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+
+/* TAB CONTENT */
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* MAIN LAYOUT */
+.main-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;padding-top:28px}
+
+/* NEWS FEED */
+.news-item{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--gray-100)}
+.news-item:last-child{border-bottom:none}
+.news-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ni-blue{background:var(--blue-pale)}
+.ni-coral{background:var(--coral-light)}
+.ni-gold{background:var(--gold-light)}
+.ni-green{background:var(--green-light)}
+.news-title{font-size:.9375rem;font-weight:700;color:var(--gray-800);margin-bottom:4px;line-height:1.35}
+.news-excerpt{font-size:.875rem;color:var(--gray-500);line-height:1.6;margin-bottom:8px}
+.news-meta{font-size:.8rem;color:var(--gray-400)}
+
+/* EVENTS */
+.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ev-card{background:#fff;border:1px solid var(--gray-200);border-radius:13px;padding:18px;cursor:pointer;transition:all .2s;text-decoration:none;color:inherit}
+.ev-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);border-color:var(--blue-light)}
+.ev-time{font-size:.8rem;font-weight:600;color:var(--gray-500);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.ev-title{font-size:.9375rem;font-weight:700;color:var(--gray-900);margin-bottom:8px;line-height:1.3}
+.ev-room{font-size:.8rem;color:var(--gray-400);margin-bottom:10px}
+.ev-foot{display:flex;align-items:center;justify-content:space-between}
+.ev-spots{font-size:.8125rem;font-weight:600}
+.spots-open{color:#16a34a}
+.spots-lim{color:var(--gold-dark)}
+.spots-full{color:var(--coral-dark)}
+
+/* BADGES */
+.badge-card{background:#fff;border:1px solid var(--gray-200);border-radius:14px;overflow:hidden;margin-bottom:14px;transition:all .2s}
+.badge-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);border-color:var(--blue-light)}
+.badge-card-top{padding:20px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.badge-icon{font-size:2rem;margin-bottom:6px}
+.badge-name{font-size:1.0625rem;font-weight:800;color:var(--gray-900);margin-bottom:4px}
+.badge-access{font-size:.8125rem;color:var(--gray-500);margin-bottom:10px}
+.badge-features{list-style:none;display:flex;flex-direction:column;gap:5px}
+.badge-features li{font-size:.8125rem;color:var(--gray-600);display:flex;align-items:center;gap:7px}
+.bf-check{color:var(--green);font-size:.9rem}
+.badge-price{text-align:right;flex-shrink:0}
+.badge-amount{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.75rem;font-weight:800;color:var(--gray-900)}
+.badge-per{font-size:.8125rem;color:var(--gray-400)}
+.badge-card-foot{padding:12px 22px;border-top:1px solid var(--gray-100);background:var(--gray-50);display:flex;align-items:center;justify-content:space-between}
+.badge-avail{font-size:.8125rem;font-weight:500;color:var(--gray-500)}
+.progress-bar{height:4px;background:var(--gray-200);border-radius:100px;overflow:hidden;width:80px;margin-top:4px}
+.prog-fill{height:100%;border-radius:100px}
+.pf-blue{background:var(--blue)}
+.pf-gold{background:var(--gold)}
+.pf-green{background:var(--green)}
+.pf-coral{background:var(--coral)}
+
+/* SIDEBAR CARDS */
+.scard{background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:20px;margin-bottom:16px}
+.scard-title{font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* HOTEL */
+.hotel-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-100)}
+.hotel-item:last-child{border-bottom:none}
+.h-icon{width:38px;height:38px;border-radius:9px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.h-name{font-size:.875rem;font-weight:700;color:var(--gray-800);margin-bottom:2px}
+.h-detail{font-size:.8125rem;color:var(--gray-400)}
+.h-price{font-size:.875rem;font-weight:700;color:var(--gray-800);text-align:right;white-space:nowrap}
+.h-dist{font-size:.72rem;color:var(--gray-400)}
+
+/* FLOOR PLAN */
+.fp-mini{background:var(--gray-50);border-radius:11px;border:1px solid var(--gray-200);padding:14px;margin-bottom:12px}
+.fp-row{display:flex;gap:5px;margin-bottom:5px}
+.fp-room{border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;text-align:center;padding:6px 4px;cursor:pointer;transition:all .15s;line-height:1.2}
+.fp-room:hover{filter:brightness(0.95)}
+.fp-main{background:var(--blue-light);color:var(--blue-dark);flex:3;min-height:52px}
+.fp-side{background:var(--gold-light);color:var(--gold-dark);flex:1.5;min-height:52px}
+.fp-small{background:var(--green-light);color:#14532D;flex:1;min-height:36px}
+.fp-hall{background:var(--gray-100);color:var(--gray-500);flex:2;min-height:28px;font-size:.6rem}
+
+/* ANNOUNCEMENTS (sidebar) */
+.announce-item{padding:12px 0;border-bottom:1px solid var(--gray-100)}
+.announce-item:last-child{border-bottom:none;padding-bottom:0}
+.ann-badge{display:inline-flex;padding:2px 8px;border-radius:100px;font-size:.7rem;font-weight:700;margin-bottom:5px}
+.ann-new{background:var(--coral-light);color:var(--coral-dark)}
+.ann-info{background:var(--blue-light);color:var(--blue-dark)}
+.ann-title{font-size:.875rem;font-weight:600;color:var(--gray-800);line-height:1.3;margin-bottom:3px}
+.ann-date{font-size:.75rem;color:var(--gray-400)}
+
+/* SPONSORS */
+.sponsor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sponsor-logo{background:var(--gray-100);border-radius:8px;padding:10px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--gray-400);letter-spacing:.03em;text-align:center;min-height:44px}
+
+/* STAR RATING */
+.stars{color:var(--gold);font-size:.875rem}
+
+/* DAY SELECTOR */
+.day-tabs{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}
+.day-tab{padding:8px 16px;border-radius:9px;font-size:.875rem;font-weight:500;cursor:pointer;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);white-space:nowrap;transition:all .15s;font-family:'Inter',sans-serif}
+.day-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.day-tab:hover:not(.active){border-color:var(--gray-300);background:var(--gray-50)}
+
+/* SECTION */
+.section{padding:32px 0}
+.sec-label{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.sec-title{font-size:1.375rem;font-weight:800;color:var(--gray-900);margin-bottom:6px}
+.sec-sub{font-size:.9375rem;color:var(--gray-500);margin-bottom:20px}
+
+/* CARD */
+.card{background:#fff;border:1px solid var(--gray-200);border-radius:14px;overflow:hidden}
+.card-head{padding:18px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:1rem;font-weight:700;color:var(--gray-900)}
+.card-body{padding:20px}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--gray-100);margin:20px 0}
+
+@media(max-width:900px){
+  .main-grid{grid-template-columns:1fr}
+  .event-grid{grid-template-columns:1fr}
+  .sponsor-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <div style="display:flex;align-items:center;gap:14px">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-mark">B</div>
+          <span class="logo-text">Board<span>Pass</span></span>
+        </a>
+        <a href="index.html" class="back-link">← All Conventions</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="#badges-tab" class="btn btn-coral btn-sm" onclick="showTab('badges');return false">🎫 Get Badges</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- CONVENTION HERO -->
+<div class="con-hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:flex-start">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="con-badge">⭐ Featured Convention</span>
+            <span class="con-badge2">Registration Open</span>
+          </div>
+          <h1>MeepleWorld 2026</h1>
+          <div class="hero-meta">
+            <span class="hero-meta-item">📅 <strong>Aug 14–17, 2026</strong></span>
+            <span class="hero-meta-item">📍 <strong>Indiana Convention Center</strong>, Indianapolis, IN</span>
+            <span class="hero-meta-item">🎲 <strong>287 events</strong></span>
+            <span class="hero-meta-item">👥 <strong>1,840 registered</strong></span>
+          </div>
+          <p class="hero-desc">The Midwest's premier board game convention. Four days of open gaming, tournaments, publisher demos, and player-hosted events for all ages and experience levels.</p>
+          <div class="hero-ctas">
+            <a href="#" class="btn btn-coral btn-lg" onclick="showTab('badges');return false">🎫 Register Now — from $45</a>
+            <a href="events-calendar.html" class="btn btn-outline-white btn-lg">📅 Browse Events</a>
+          </div>
+        </div>
+        <div>
+          <div style="margin-bottom:10px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5)">Convention Starts In</div>
+          <div class="countdown">
+            <div class="cdown-item"><div class="cdown-num" id="days">63</div><div class="cdown-lbl">Days</div></div>
+            <div class="cdown-item"><div class="cdown-num" id="hrs">14</div><div class="cdown-lbl">Hours</div></div>
+            <div class="cdown-item"><div class="cdown-num" id="mins">22</div><div class="cdown-lbl">Mins</div></div>
+            <div class="cdown-item"><div class="cdown-num" id="secs">08</div><div class="cdown-lbl">Secs</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- TAB BAR -->
+      <div class="hero-tabs">
+        <div class="htab active" onclick="showTab('overview')">Overview</div>
+        <div class="htab" onclick="showTab('events')">Events &amp; Schedule</div>
+        <div class="htab" id="badges-tab" onclick="showTab('badges')">Badges &amp; Registration</div>
+        <div class="htab" onclick="showTab('hotel')">Hotels &amp; Travel</div>
+        <div class="htab" onclick="showTab('floorplan')">Floor Plan</div>
+        <div class="htab" onclick="showTab('discussion')">Discussion</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB CONTENT AREA -->
+<div style="padding-bottom:64px">
+  <div class="container">
+
+    <!-- OVERVIEW TAB -->
+    <div id="tab-overview" class="tab-content active">
+      <div class="main-grid">
+        <div>
+          <!-- News/Updates -->
+          <div class="section">
+            <div class="sec-label">Convention Updates</div>
+            <div class="sec-title">Latest News</div>
+            <div class="card">
+              <div class="card-body" style="padding:0 20px">
+                <div class="news-item">
+                  <div class="news-icon ni-coral">📣</div>
+                  <div>
+                    <div class="news-title">🎉 VIP Swag Bags Confirmed — Stonemaier &amp; Osprey Inside!</div>
+                    <div class="news-excerpt">This year's VIP bags feature exclusive promos from Stonemaier Games and Osprey Games, plus a signed print from convention artist Maya Ruiz. Only 95 VIP badges remaining — don't miss out!</div>
+                    <div class="news-meta">📅 Posted June 10, 2026 · <a href="#" style="color:var(--blue);text-decoration:none">Read more →</a></div>
+                  </div>
+                </div>
+                <div class="news-item">
+                  <div class="news-icon ni-blue">📋</div>
+                  <div>
+                    <div class="news-title">Full Event Schedule Now Live — 287 Events Across 4 Days</div>
+                    <div class="news-excerpt">The complete event schedule is now published. Sign up for official tournaments and publisher demos, or browse the 34 player-hosted games already submitted by fellow attendees.</div>
+                    <div class="news-meta">📅 Posted June 1, 2026 · <a href="#" style="color:var(--blue);text-decoration:none">View schedule →</a></div>
+                  </div>
+                </div>
+                <div class="news-item">
+                  <div class="news-icon ni-gold">🏨</div>
+                  <div>
+                    <div class="news-title">Hotel Block Reminder: Westin Block Closes July 15</div>
+                    <div class="news-excerpt">The Westin Indianapolis convention rate of $129/night will close on July 15. Book early using code MEEPLE26. The Courtyard Marriott block remains open through July 31.</div>
+                    <div class="news-meta">📅 Posted May 28, 2026 · <a href="#" style="color:var(--blue);text-decoration:none">Book hotel →</a></div>
+                  </div>
+                </div>
+                <div class="news-item">
+                  <div class="news-icon ni-green">🎲</div>
+                  <div>
+                    <div class="news-title">Publisher Showcase Lineup: 12 Publishers Attending</div>
+                    <div class="news-excerpt">Stonemaier Games, Fantasy Flight Games, Osprey Games, Bezier Games, Chip Theory Games, and 7 more publishers confirmed for the Demo Hall. Exclusive previews of upcoming 2026 titles.</div>
+                    <div class="news-meta">📅 Posted May 14, 2026 · <a href="#" style="color:var(--blue);text-decoration:none">See lineup →</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Events Preview -->
+          <div class="section" style="padding-top:0">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <div>
+                <div class="sec-label">Don't Miss</div>
+                <div class="sec-title">Featured Events</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="showTab('events')">View All Events →</button>
+            </div>
+            <div class="event-grid">
+              <a href="events-calendar.html" class="ev-card">
+                <div class="ev-time">🏆 Tournament · Fri Aug 14</div>
+                <div class="ev-title">Wingspan Championship — Open Division</div>
+                <div class="ev-room">📍 Tournament Hall</div>
+                <div class="ev-foot">
+                  <div class="ev-spots spots-full">64 / 64 — FULL</div>
+                  <span class="tag tag-blue">Official</span>
+                </div>
+              </a>
+              <a href="events-calendar.html" class="ev-card">
+                <div class="ev-time">🎤 Panel · Fri Aug 14, 2:00 PM</div>
+                <div class="ev-title">Publisher Spotlight: Stonemaier Games — Upcoming 2026 Titles</div>
+                <div class="ev-room">📍 Panel Room A</div>
+                <div class="ev-foot">
+                  <div class="ev-spots spots-lim">62 / 80 — Join →</div>
+                  <span class="tag tag-gold">Panel</span>
+                </div>
+              </a>
+              <a href="events-calendar.html" class="ev-card">
+                <div class="ev-time">🎲 Learn-to-Play · Sat Aug 15, 10:00 AM</div>
+                <div class="ev-title">Arkham Horror: The Card Game — Learn-to-Play Demo</div>
+                <div class="ev-room">📍 Panel Room B</div>
+                <div class="ev-foot">
+                  <div class="ev-spots spots-lim">38 / 40 — Join →</div>
+                  <span class="tag tag-blue">Official</span>
+                </div>
+              </a>
+              <a href="events-calendar.html" class="ev-card">
+                <div class="ev-time">🎲 Player-Hosted · Sat Aug 15, 2:00 PM</div>
+                <div class="ev-title">Advanced Wingspan Strategy Session — Expert Level</div>
+                <div class="ev-room">📍 Main Hall · Table 42</div>
+                <div class="ev-foot">
+                  <div class="ev-spots spots-open">0 / 6 — Free!</div>
+                  <span class="tag tag-coral">Player-Hosted</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Convention Details -->
+          <div class="section" style="padding-top:0">
+            <div class="sec-title" style="margin-bottom:16px">Convention Details</div>
+            <div class="card">
+              <div class="card-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+                  <div>
+                    <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-400);margin-bottom:8px">Hours</div>
+                    <div style="display:flex;flex-direction:column;gap:5px">
+                      <div style="font-size:.875rem;color:var(--gray-700)"><strong>Thu Aug 14:</strong> 4PM – 2AM</div>
+                      <div style="font-size:.875rem;color:var(--gray-700)"><strong>Fri Aug 15:</strong> 8AM – 2AM</div>
+                      <div style="font-size:.875rem;color:var(--gray-700)"><strong>Sat Aug 16:</strong> 8AM – 2AM</div>
+                      <div style="font-size:.875rem;color:var(--gray-700)"><strong>Sun Aug 17:</strong> 8AM – 6PM</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-400);margin-bottom:8px">Venue</div>
+                    <div style="font-size:.875rem;color:var(--gray-700);line-height:1.65">Indiana Convention Center<br>100 S Capitol Ave<br>Indianapolis, IN 46225<br><a href="#" style="color:var(--blue);text-decoration:none">Get Directions →</a></div>
+                  </div>
+                  <div>
+                    <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-400);margin-bottom:8px">Highlights</div>
+                    <div style="display:flex;flex-direction:column;gap:5px">
+                      <div style="font-size:.875rem;color:var(--gray-700)">✓ 500-table gaming hall</div>
+                      <div style="font-size:.875rem;color:var(--gray-700)">✓ 842-game lending library</div>
+                      <div style="font-size:.875rem;color:var(--gray-700)">✓ Publisher demo hall</div>
+                      <div style="font-size:.875rem;color:var(--gray-700)">✓ Vendor/dealer room</div>
+                      <div style="font-size:.875rem;color:var(--gray-700)">✓ Kids' game corner</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div>
+          <!-- Registration CTA -->
+          <div class="scard" style="background:linear-gradient(135deg,var(--navy),#162d6a);border-color:transparent;padding:24px">
+            <div style="color:rgba(255,255,255,.6);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Registration</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:6px">Badges from $45</div>
+            <div style="font-size:.875rem;color:rgba(255,255,255,.6);margin-bottom:20px">Weekend passes, VIP, day passes &amp; junior badges available</div>
+            <button class="btn btn-coral" style="width:100%;justify-content:center;margin-bottom:10px" onclick="showTab('badges')">🎫 Get Your Badge</button>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;background:rgba(255,255,255,.07);border-radius:8px;padding:10px;text-align:center">
+                <div style="font-size:1.125rem;font-weight:800;color:#fff;font-family:'Plus Jakarta Sans',sans-serif">95</div>
+                <div style="font-size:.72rem;color:rgba(255,255,255,.45)">VIP left</div>
+              </div>
+              <div style="flex:1;background:rgba(255,255,255,.07);border-radius:8px;padding:10px;text-align:center">
+                <div style="font-size:1.125rem;font-weight:800;color:#fff;font-family:'Plus Jakarta Sans',sans-serif">499</div>
+                <div style="font-size:.72rem;color:rgba(255,255,255,.45)">Weekend left</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Announcements -->
+          <div class="scard">
+            <div class="scard-title">📣 Announcements</div>
+            <div class="announce-item">
+              <div class="ann-badge ann-new">New</div>
+              <div class="ann-title">VIP Bags Revealed — Stonemaier &amp; Osprey promos inside!</div>
+              <div class="ann-date">June 10, 2026</div>
+            </div>
+            <div class="announce-item">
+              <div class="ann-badge ann-info">Schedule</div>
+              <div class="ann-title">Full Event Schedule Live — 287 events across 4 days</div>
+              <div class="ann-date">June 1, 2026</div>
+            </div>
+            <div class="announce-item">
+              <div class="ann-badge ann-new">Hotels</div>
+              <div class="ann-title">Westin block closes July 15. Book now!</div>
+              <div class="ann-date">May 28, 2026</div>
+            </div>
+            <div style="margin-top:12px"><a href="#" style="font-size:.8125rem;color:var(--blue);font-weight:600;text-decoration:none">All announcements →</a></div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="scard">
+            <div class="scard-title">📊 Convention Stats</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="background:var(--blue-pale);border-radius:10px;padding:12px;text-align:center">
+                <div style="font-size:1.25rem;font-weight:800;color:var(--blue);font-family:'Plus Jakarta Sans',sans-serif">287</div>
+                <div style="font-size:.72rem;color:var(--gray-500)">Events</div>
+              </div>
+              <div style="background:var(--gold-light);border-radius:10px;padding:12px;text-align:center">
+                <div style="font-size:1.25rem;font-weight:800;color:var(--gold-dark);font-family:'Plus Jakarta Sans',sans-serif">1,840</div>
+                <div style="font-size:.72rem;color:var(--gray-500)">Attendees</div>
+              </div>
+              <div style="background:var(--coral-light);border-radius:10px;padding:12px;text-align:center">
+                <div style="font-size:1.25rem;font-weight:800;color:var(--coral-dark);font-family:'Plus Jakarta Sans',sans-serif">842</div>
+                <div style="font-size:.72rem;color:var(--gray-500)">Library Games</div>
+              </div>
+              <div style="background:var(--green-light);border-radius:10px;padding:12px;text-align:center">
+                <div style="font-size:1.25rem;font-weight:800;color:#15803D;font-family:'Plus Jakarta Sans',sans-serif">12</div>
+                <div style="font-size:.72rem;color:var(--gray-500)">Publishers</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sponsors -->
+          <div class="scard">
+            <div class="scard-title">🤝 Sponsors &amp; Publishers</div>
+            <div class="sponsor-grid">
+              <div class="sponsor-logo">STONEMAIER GAMES</div>
+              <div class="sponsor-logo">FANTASY FLIGHT</div>
+              <div class="sponsor-logo">OSPREY GAMES</div>
+              <div class="sponsor-logo">BEZIER GAMES</div>
+              <div class="sponsor-logo">CHIP THEORY</div>
+              <div class="sponsor-logo">CEPHALOFAIR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENTS TAB -->
+    <div id="tab-events" class="tab-content">
+      <div style="padding:28px 0">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <div>
+            <h2 style="font-size:1.5rem;font-weight:800;color:var(--gray-900)">Events &amp; Schedule</h2>
+            <p style="color:var(--gray-500);font-size:.9375rem;margin-top:4px">287 events across 4 days</p>
+          </div>
+          <a href="events-calendar.html" class="btn btn-primary">Open Full Calendar →</a>
+        </div>
+        <div class="day-tabs">
+          <button class="day-tab active">All Days</button>
+          <button class="day-tab">Thu Aug 14</button>
+          <button class="day-tab">Fri Aug 15</button>
+          <button class="day-tab">Sat Aug 16</button>
+          <button class="day-tab">Sun Aug 17</button>
+        </div>
+        <div class="event-grid">
+          <a href="events-calendar.html" class="ev-card"><div class="ev-time">🏆 Thu · 6:00 PM</div><div class="ev-title">Opening Ceremonies &amp; Welcome Reception</div><div class="ev-room">📍 Main Gaming Hall</div><div class="ev-foot"><div class="ev-spots spots-open">Open to All Attendees</div><span class="tag tag-blue">Official</span></div></a>
+          <a href="events-calendar.html" class="ev-card"><div class="ev-time">🏆 Fri · 10:00 AM</div><div class="ev-title">Wingspan Championship — Open Division Round 1</div><div class="ev-room">📍 Tournament Hall</div><div class="ev-foot"><div class="ev-spots spots-full">64/64 — FULL</div><span class="tag tag-blue">Official</span></div></a>
+          <a href="events-calendar.html" class="ev-card"><div class="ev-time">🎤 Fri · 2:00 PM</div><div class="ev-title">Publisher Panel: Stonemaier Games</div><div class="ev-room">📍 Panel Room A</div><div class="ev-foot"><div class="ev-spots spots-lim">62/80 — Join →</div><span class="tag tag-gold">Panel</span></div></a>
+          <a href="events-calendar.html" class="ev-card"><div class="ev-time">🎲 Sat · 10:00 AM</div><div class="ev-title">Arkham Horror LCG: Learn-to-Play</div><div class="ev-room">📍 Panel Room B</div><div class="ev-foot"><div class="ev-spots spots-lim">38/40 — Join →</div><span class="tag tag-blue">Official</span></div></a>
+          <a href="events-calendar.html" class="ev-card"><div class="ev-time">🎲 Sat · 2:00 PM</div><div class="ev-title">Advanced Wingspan Strategy Session</div><div class="ev-room">📍 Main Hall · Table 42</div><div class="ev-foot"><div class="ev-spots spots-open">0/6 — Free!</div><span class="tag tag-coral">Player-Hosted</span></div></a>
+          <a href="events-calendar.html" class="ev-card"><div class="ev-time">🏆 Sat · 6:00 PM</div><div class="ev-title">Terraforming Mars Grand Prix — Finals</div><div class="ev-room">📍 Tournament Hall</div><div class="ev-foot"><div class="ev-spots spots-open">12/32 — Join →</div><span class="tag tag-blue">Official</span></div></a>
+        </div>
+        <div style="text-align:center;margin-top:24px">
+          <a href="events-calendar.html" class="btn btn-primary btn-lg">View Full Events Calendar →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BADGES TAB -->
+    <div id="tab-badges" class="tab-content">
+      <div style="padding:28px 0">
+        <h2 style="font-size:1.5rem;font-weight:800;color:var(--gray-900);margin-bottom:6px">Badges &amp; Registration</h2>
+        <p style="color:var(--gray-500);font-size:.9375rem;margin-bottom:28px">Choose your badge type. All badges include QR code check-in and access to the event calendar.</p>
+
+        <div class="badge-card" style="border-color:#fde68a">
+          <div class="badge-card-top">
+            <div>
+              <div class="badge-icon">👑</div>
+              <div class="badge-name" style="color:var(--gold-dark)">VIP Experience Badge</div>
+              <div class="badge-access">Full Weekend + VIP Lounge + Early Entry + Swag Bag</div>
+              <ul class="badge-features">
+                <li><span class="bf-check">✓</span> Full 4-day convention access (Thu–Sun)</li>
+                <li><span class="bf-check">✓</span> 2-hour early entry each morning</li>
+                <li><span class="bf-check">✓</span> Exclusive VIP swag bag with publisher promos</li>
+                <li><span class="bf-check">✓</span> Reserved seating in panels &amp; keynotes</li>
+                <li><span class="bf-check">✓</span> VIP lounge access with snacks &amp; seating</li>
+                <li><span class="bf-check">✓</span> Priority library checkout</li>
+              </ul>
+            </div>
+            <div class="badge-price">
+              <div class="badge-amount" style="color:var(--gold-dark)">$110</div>
+              <div class="badge-per">per person</div>
+              <button class="btn btn-coral" style="margin-top:16px;width:100%;justify-content:center">Buy VIP →</button>
+            </div>
+          </div>
+          <div class="badge-card-foot">
+            <div>
+              <div class="badge-avail" style="color:var(--coral-dark);font-weight:600">⚠ Only 95 remaining</div>
+              <div class="progress-bar"><div class="prog-fill pf-gold" style="width:81%"></div></div>
+            </div>
+            <span class="pill pill-gold">405 / 500 sold</span>
+          </div>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-card-top">
+            <div>
+              <div class="badge-icon">🎫</div>
+              <div class="badge-name">Weekend Pass</div>
+              <div class="badge-access">Full 4-Day Convention Access</div>
+              <ul class="badge-features">
+                <li><span class="bf-check">✓</span> Full 4-day convention access (Thu–Sun)</li>
+                <li><span class="bf-check">✓</span> Access to all official events &amp; tournaments</li>
+                <li><span class="bf-check">✓</span> Game library checkout with QR badge</li>
+                <li><span class="bf-check">✓</span> Vendor hall &amp; publisher demos</li>
+                <li><span class="bf-check">✓</span> Host and join player-hosted events</li>
+              </ul>
+            </div>
+            <div class="badge-price">
+              <div class="badge-amount">$45</div>
+              <div class="badge-per">per person</div>
+              <button class="btn btn-primary" style="margin-top:16px;width:100%;justify-content:center">Buy Weekend →</button>
+            </div>
+          </div>
+          <div class="badge-card-foot">
+            <div>
+              <div class="badge-avail">499 of 1,750 remaining</div>
+              <div class="progress-bar"><div class="prog-fill pf-blue" style="width:71%"></div></div>
+            </div>
+            <span class="pill pill-green">On Sale</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="badge-card">
+            <div class="badge-card-top">
+              <div>
+                <div class="badge-icon">📆</div>
+                <div class="badge-name" style="font-size:.9375rem">Day Pass — Friday</div>
+                <div class="badge-access">Single Day Access</div>
+                <ul class="badge-features">
+                  <li><span class="bf-check">✓</span> Friday August 15 only</li>
+                  <li><span class="bf-check">✓</span> Open gaming &amp; events</li>
+                  <li><span class="bf-check">✓</span> Library checkout</li>
+                </ul>
+              </div>
+              <div class="badge-price">
+                <div class="badge-amount">$20</div>
+                <div class="badge-per">per person</div>
+                <button class="btn btn-ghost btn-sm" style="margin-top:12px;width:100%;justify-content:center">Buy →</button>
+              </div>
+            </div>
+          </div>
+          <div class="badge-card">
+            <div class="badge-card-top">
+              <div>
+                <div class="badge-icon">👶</div>
+                <div class="badge-name" style="font-size:.9375rem">Junior Badge (Under 12)</div>
+                <div class="badge-access">Full Weekend — Must be with adult</div>
+                <ul class="badge-features">
+                  <li><span class="bf-check">✓</span> Full convention access</li>
+                  <li><span class="bf-check">✓</span> Family group linking</li>
+                  <li><span class="bf-check">✓</span> Kids' corner access</li>
+                </ul>
+              </div>
+              <div class="badge-price">
+                <div class="badge-amount">$15</div>
+                <div class="badge-per">per child</div>
+                <button class="btn btn-ghost btn-sm" style="margin-top:12px;width:100%;justify-content:center">Buy →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;background:var(--blue-pale);border-color:var(--blue-light)">
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:16px">
+              <div style="font-size:2rem">👨‍👩‍👧‍👦</div>
+              <div style="flex:1">
+                <div style="font-size:1rem;font-weight:700;color:var(--blue-dark)">Family Pack — Save 12%</div>
+                <div style="font-size:.875rem;color:var(--gray-600);margin-top:3px">2 Weekend Passes + 2 Junior Badges. Perfect for families. Badges are linked for group check-in.</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0">
+                <div style="font-size:1.375rem;font-weight:800;color:var(--blue-dark);font-family:'Plus Jakarta Sans',sans-serif">$99</div>
+                <div style="font-size:.8rem;color:var(--gray-400);text-decoration:line-through">$120 individually</div>
+                <button class="btn btn-primary btn-sm" style="margin-top:8px">Get Family Pack</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOTEL TAB -->
+    <div id="tab-hotel" class="tab-content">
+      <div style="padding:28px 0">
+        <h2 style="font-size:1.5rem;font-weight:800;color:var(--gray-900);margin-bottom:6px">Hotels &amp; Travel</h2>
+        <p style="font-size:.9375rem;color:var(--gray-500);margin-bottom:24px">Book early to secure discounted convention rates. All hotels are within walking distance of the Indiana Convention Center.</p>
+        <div style="background:var(--gold-light);border:1px solid #fde68a;border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:12px">
+          <span style="font-size:1.25rem">⚠️</span>
+          <div style="font-size:.9375rem;color:var(--gold-dark)"><strong>Westin block closes July 15.</strong> Book now with code <code style="background:rgba(0,0,0,.07);padding:1px 6px;border-radius:4px">MEEPLE26</code> for the convention rate of $129/night.</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:#fff;border:2px solid var(--gold);border-radius:14px;padding:22px">
+            <div style="display:flex;align-items:flex-start;gap:16px">
+              <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#1a3a6e,#2563EB);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🏨</div>
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+                  <div style="font-size:1.0625rem;font-weight:800;color:var(--gray-900)">Westin Indianapolis</div>
+                  <span class="tag tag-gold">Convention Hotel</span>
+                </div>
+                <div style="font-size:.875rem;color:var(--gray-500);margin-bottom:10px">241 W Washington St · 0.3 miles from venue · Connected via skyway</div>
+                <div style="display:flex;gap:20px;flex-wrap:wrap">
+                  <span style="font-size:.875rem;color:var(--gray-600)">🛏 Convention rate: <strong>$129/night</strong></span>
+                  <span style="font-size:.875rem;color:var(--gray-600)">🗓 Block closes: <strong style="color:var(--coral-dark)">July 15</strong></span>
+                  <span style="font-size:.875rem;color:var(--gray-600)">🏠 87 rooms remaining</span>
+                </div>
+              </div>
+              <div style="flex-shrink:0;display:flex;flex-direction:column;gap:8px">
+                <button class="btn btn-coral btn-sm">Book Now →</button>
+                <code style="font-size:.78rem;background:var(--gray-100);padding:3px 8px;border-radius:6px;text-align:center">MEEPLE26</code>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:22px">
+            <div style="display:flex;align-items:flex-start;gap:16px">
+              <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#15803d,#22c55e);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🏩</div>
+              <div style="flex:1">
+                <div style="font-size:1.0625rem;font-weight:800;color:var(--gray-900);margin-bottom:4px">Courtyard by Marriott Downtown</div>
+                <div style="font-size:.875rem;color:var(--gray-500);margin-bottom:10px">501 W Washington St · 0.5 miles from venue</div>
+                <div style="display:flex;gap:20px;flex-wrap:wrap">
+                  <span style="font-size:.875rem;color:var(--gray-600)">🛏 Convention rate: <strong>$109/night</strong></span>
+                  <span style="font-size:.875rem;color:var(--gray-600)">🗓 Block closes: <strong>July 31</strong></span>
+                  <span style="font-size:.875rem;color:var(--gray-600)">🏠 42 rooms remaining</span>
+                </div>
+              </div>
+              <div style="flex-shrink:0;display:flex;flex-direction:column;gap:8px">
+                <button class="btn btn-primary btn-sm">Book Now →</button>
+                <code style="font-size:.78rem;background:var(--gray-100);padding:3px 8px;border-radius:6px;text-align:center">MWRLD26</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;background:var(--gray-100);border-radius:12px;padding:20px">
+          <div style="font-size:1rem;font-weight:700;color:var(--gray-800);margin-bottom:10px">🚗 Parking &amp; Transportation</div>
+          <div style="font-size:.9375rem;color:var(--gray-600);line-height:1.7">Convention Center Garage (adjacent): <strong>$12/day</strong> or $8/day with validated parking. Shuttle service from Westin every 30 minutes Thu–Sun. Indianapolis Airport (IND) is 15 minutes by Uber/Lyft (approx. $18–24).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOOR PLAN TAB -->
+    <div id="tab-floorplan" class="tab-content">
+      <div style="padding:28px 0">
+        <h2 style="font-size:1.5rem;font-weight:800;color:var(--gray-900);margin-bottom:6px">Floor Plan</h2>
+        <p style="font-size:.9375rem;color:var(--gray-500);margin-bottom:24px">Interactive map of the Indiana Convention Center. Click any room to see its events and details.</p>
+        <div style="background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:28px">
+          <div style="font-size:.875rem;font-weight:600;color:var(--gray-500);margin-bottom:16px;text-align:center;text-transform:uppercase;letter-spacing:.06em">Level 1 — Main Gaming Floor</div>
+          <div style="max-width:700px;margin:0 auto">
+            <div class="fp-row">
+              <div class="fp-room fp-main" style="min-height:110px;font-size:.875rem;flex-direction:column">🎲 Main Gaming Hall<div style="font-size:.75rem;margin-top:4px;opacity:.8">500 Tables · Open Gaming All Day</div></div>
+              <div style="display:flex;flex-direction:column;gap:5px;flex:1.5">
+                <div class="fp-room fp-side" style="flex:1;min-height:52px">🏆 Tournament Hall<div style="font-size:.65rem;margin-top:2px">64 seats</div></div>
+                <div class="fp-room" style="flex:1;min-height:52px;background:#F3E8FF;color:#6B21A8;border:2px solid #DDD6FE;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.75rem;font-weight:700">🎮 Publisher Demo Area<div style="font-size:.65rem;margin-top:2px">20 demo stations</div></div>
+              </div>
+            </div>
+            <div class="fp-row" style="margin-top:5px">
+              <div class="fp-room fp-small" style="min-height:70px;flex-direction:column;font-size:.75rem">🎤 Panel Room A<div style="font-size:.65rem;margin-top:2px;opacity:.8">80 seats</div></div>
+              <div class="fp-room fp-small" style="min-height:70px;flex-direction:column;font-size:.75rem">🎤 Panel Room B<div style="font-size:.65rem;margin-top:2px;opacity:.8">80 seats</div></div>
+              <div class="fp-room" style="flex:2;min-height:70px;background:var(--coral-light);color:var(--coral-dark);border:2px solid #FECACA;border-radius:6px;flex-direction:column;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;cursor:pointer">🛒 Vendor Hall<div style="font-size:.65rem;margin-top:2px;opacity:.8">40+ vendors</div></div>
+            </div>
+            <div class="fp-row" style="margin-top:5px">
+              <div class="fp-room fp-hall">← West Entrance</div>
+              <div class="fp-room fp-hall">— Main Corridor —</div>
+              <div class="fp-room fp-hall">East Exit →</div>
+            </div>
+            <div class="fp-row" style="margin-top:5px">
+              <div class="fp-room fp-small" style="font-size:.65rem;flex-direction:column;background:var(--gray-100);color:var(--gray-600);border-color:var(--gray-200)">📦 Registration<div>Check-in</div></div>
+              <div class="fp-room fp-small" style="font-size:.65rem;flex-direction:column;background:var(--gray-100);color:var(--gray-600);border-color:var(--gray-200)">📖 Game Library<div>QR Checkout</div></div>
+              <div class="fp-room fp-small" style="font-size:.65rem;flex-direction:column;background:var(--gray-100);color:var(--gray-600);border-color:var(--gray-200)">🍕 Food Court<div>3 vendors</div></div>
+              <div class="fp-room fp-small" style="font-size:.65rem;flex-direction:column;background:var(--gray-100);color:var(--gray-600);border-color:var(--gray-200)">👶 Kids Corner<div>Family zone</div></div>
+              <div class="fp-room fp-small" style="font-size:.65rem;flex-direction:column;background:var(--gray-100);color:var(--gray-600);border-color:var(--gray-200)">🛎 Info Desk<div>Help &amp; lost &amp; found</div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;justify-content:center">
+            <span style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--gray-500)"><span style="width:14px;height:14px;background:var(--blue-light);border-radius:3px"></span>Open Gaming</span>
+            <span style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--gray-500)"><span style="width:14px;height:14px;background:var(--gold-light);border-radius:3px"></span>Tournament</span>
+            <span style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--gray-500)"><span style="width:14px;height:14px;background:var(--green-light);border-radius:3px"></span>Panels</span>
+            <span style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--gray-500)"><span style="width:14px;height:14px;background:#F3E8FF;border-radius:3px"></span>Publisher Demos</span>
+            <span style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--gray-500)"><span style="width:14px;height:14px;background:var(--coral-light);border-radius:3px"></span>Vendors</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISCUSSION TAB -->
+    <div id="tab-discussion" class="tab-content">
+      <div style="padding:28px 0;max-width:800px">
+        <h2 style="font-size:1.5rem;font-weight:800;color:var(--gray-900);margin-bottom:6px">Convention Discussion</h2>
+        <p style="font-size:.9375rem;color:var(--gray-500);margin-bottom:24px">Connect with fellow attendees. Ask questions, find game partners, share your plans.</p>
+        <div style="background:#fff;border:1px solid var(--gray-200);border-radius:14px;margin-bottom:16px">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--gray-100)">
+            <div style="display:flex;gap:12px">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-mid));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.875rem;flex-shrink:0">Y</div>
+              <textarea style="flex:1;border:1.5px solid var(--gray-200);border-radius:9px;padding:10px 14px;font-size:.9375rem;font-family:'Inter',sans-serif;resize:none;outline:none;min-height:72px" placeholder="Ask a question, find game partners, or share your convention plans..."></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn btn-primary btn-sm">Post</button></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:#fff;border:1px solid var(--gray-200);border-radius:13px;padding:18px">
+            <div style="display:flex;gap:10px;margin-bottom:12px">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--coral),#ff8c82);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.875rem;flex-shrink:0">MR</div>
+              <div><div style="font-weight:700;font-size:.9375rem;color:var(--gray-800)">Marcus R.</div><div style="font-size:.8rem;color:var(--gray-400)">3 hours ago</div></div>
+            </div>
+            <p style="font-size:.9375rem;color:var(--gray-700);line-height:1.65;margin-bottom:10px">Looking for 3 more players for the Advanced Wingspan session on Saturday at 2pm. Experience preferred but willing to teach! Reply or join via the event listing.</p>
+            <div style="display:flex;gap:10px"><button style="background:transparent;border:1px solid var(--gray-200);border-radius:7px;padding:5px 12px;font-size:.8125rem;cursor:pointer;font-family:'Inter',sans-serif;color:var(--gray-600)">👍 12</button><button style="background:transparent;border:1px solid var(--gray-200);border-radius:7px;padding:5px 12px;font-size:.8125rem;cursor:pointer;font-family:'Inter',sans-serif;color:var(--gray-600)">💬 Reply</button></div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--gray-200);border-radius:13px;padding:18px">
+            <div style="display:flex;gap:10px;margin-bottom:12px">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#fbbf24);display:flex;align-items:center;justify-content:center;color:var(--gray-800);font-weight:700;font-size:.875rem;flex-shrink:0">JL</div>
+              <div><div style="font-weight:700;font-size:.9375rem;color:var(--gray-800)">Jennifer L.</div><div style="font-size:.8rem;color:var(--gray-400)">1 day ago</div></div>
+            </div>
+            <p style="font-size:.9375rem;color:var(--gray-700);line-height:1.65;margin-bottom:10px">Has anyone stayed at the Westin before? Is the skyway connection actually useful for getting to the convention center quickly? Flying in Thursday night and curious if I should book there vs. the Courtyard.</p>
+            <div style="display:flex;gap:10px"><button style="background:transparent;border:1px solid var(--gray-200);border-radius:7px;padding:5px 12px;font-size:.8125rem;cursor:pointer;font-family:'Inter',sans-serif;color:var(--gray-600)">👍 8</button><button style="background:transparent;border:1px solid var(--gray-200);border-radius:7px;padding:5px 12px;font-size:.8125rem;cursor:pointer;font-family:'Inter',sans-serif;color:var(--gray-600)">💬 Reply (3)</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.htab').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('tab-' + name);
+  if(target) target.classList.add('active');
+  const tabs = ['overview','events','badges','hotel','floorplan','discussion'];
+  const idx = tabs.indexOf(name);
+  document.querySelectorAll('.htab')[idx]?.classList.add('active');
+}
+
+// Countdown
+function updateCountdown() {
+  const target = new Date('2026-08-14T08:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if(diff <= 0) return;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('days').textContent = String(d).padStart(2,'0');
+  document.getElementById('hrs').textContent = String(h).padStart(2,'0');
+  document.getElementById('mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('secs').textContent = String(s).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+</body>
+</html>
